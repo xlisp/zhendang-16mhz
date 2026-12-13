@@ -12,6 +12,7 @@
 - [4. 物料清单（BOM）](#4-物料清单bom)
 - [5. 焊接、布线与调试排障指南](#5-焊接布线与调试排障指南)
 - [6. 进阶：如何输出 5V 方波？](#6-进阶如何输出-5v-方波)
+- [7. 详细理论计算与脚本工具](#7-详细理论计算与脚本工具)
 
 ---
 
@@ -113,3 +114,43 @@
 
 本电路输出的是约 `1.5 ~ 2.5 Vpp` 的模拟近正弦波，适合直接给示波器观测、射频本振或带自偏置反相器的 MCU `XTAL_IN`（外部时钟输入）使用。  
 如果需要标准的 **`0 ~ 5V` TTL/CMOS 数字方波**，只需在方案二的 `Cout` 后级接一片施密特反相器（如 **74HC14** / **74HCU04**，输入端加 `100 kΩ` 上下拉偏置至 `2.5 V`）即可整形成陡峭的 16 MHz 5V 方波。
+
+---
+
+## 7. 详细理论计算与脚本工具
+
+### 7.1 理论推导与完整计算文档
+查看 **[docs/circuit_design_and_calculations.md](./docs/circuit_design_and_calculations.md)**，包含从零开始的完整推导：
+- 为什么电阻配置为 `Rc = 2.2 kΩ`、`Rb = 220 kΩ`、`Re2 = 2.2 kΩ`（静态 Q 点推导与反例对比）
+- MMBT3904 低频与 16 MHz 高频放大倍数 $A_v$ 逐步计算
+- 正反馈相位条件判断（$157.0^\circ + 203.0^\circ = 360.0^\circ$）
+- 巴克豪森环路增益法（$|T| = 17.54 > 1$）与负阻法（$|R_{neg}| = 822\,\Omega \approx 16.4 \times R_m$）双重起振验证
+- 为什么板载 `0.1 µF` 电容绝对不能当起振电容的数学反证、晶振激励功率校核及带载对比
+
+### 7.2 可复现脚本（`scripts/`）
+```bash
+# 1. 运行电路直流/交流/起振负阻/巴克豪森环路增益数值分析（仅依赖 Python 标准库）
+python3 scripts/analyze_oscillator.py
+
+# 2. 重新生成全部拆件标注图与电路原理图 PNG（需本机安装 Chrome/Chromium）
+python3 scripts/generate_diagrams.py
+
+# 如需同时导出 SVG 矢量图：
+python3 scripts/generate_diagrams.py --svg
+```
+
+### 7.3 目录结构
+```text
+.
+├── README.md                                  # 项目主说明、BOM 与调试指南
+├── shubiao.png                                # 废弃无线鼠标电路板原图
+├── board_salvage.png                          # 鼠标板拆件标注图
+├── schematic_1transistor.png                  # 方案一：最简 1 管 16MHz 原理图
+├── schematic_2transistor.png                  # 方案二：2 管振荡 + 缓冲输出原理图
+├── docs/
+│   └── circuit_design_and_calculations.md     # 完整电路分析、放大倍数与起振条件计算
+└── scripts/
+    ├── generate_diagrams.py                   # 原理图与标注图生成脚本
+    └── analyze_oscillator.py                  # 静态偏置/增益/相位/负阻数值验证脚本
+```
+
