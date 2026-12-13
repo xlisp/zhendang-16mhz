@@ -110,13 +110,57 @@
 ────────────────────────────────────────────────────────────
 > 把电路图图片生成出来，readme等写好啊！
 
-○ Thought for 1m 7s (Target coordinates successfully mapped for components Y2, R7, and C6, showing high spatial precision. Next phase r...)
+○ Thought for 4m 25s (Visual inspection confirms the schematics meet publication-grade standards with zero overlapping text or crossing...)
 ● Ran 3 commands (git status · ls /System/Library/F... · python3 -c " from PI...)
 ● Explored 1 file (grid.png)
-● Ran (python3 - << 'EOF' import base64, subprocess, os with open('/Users/xlisp/PyPro/simple-zhendang/shubiao.png', 'rb') as f: img_b64...)
-● Explored 1 file (board_salvage.png) (ctrl+o to expand)
-⣯  0/4 steps · Reading file...
-  ⎿  ● Create annotated board teardown image
-     ○ Generate 1-transistor and 2-transistor schematics
-     ○ Inspect and refine all diagrams
+… 8 more actions (5 reads, 3 commands) …
+● Edited 1 file (README.md)
+● Ran (ls -lh /Users/xlisp/PyPro/simple-zhendang && git status -s) (ctrl+o to expand)
+
+  已全部生成并核对完成，文件均保存在当前项目目录中：
+
+  生成的文件
+
+  1. **board_salvage.png** — 基于 shubiao.png 的高清拆件标注图，标出了可复用的 Y2（16 MHz 晶振）、2 颗 222（2.2 kΩ
+  电阻）、C4/C6（电源退耦/隔直电容），以及 U4（BK2452 内置负载电容、板上无 pF 级起振电容）的避坑提醒。
+  2. **schematic_1transistor.png** — 方案一：最简 1 管 16 MHz 皮尔斯晶体振荡器（5V 输入，含 MMBT3904 SOT-23
+  俯视引脚图、静态工作点与实算负阻裕量）。
+  3. **schematic_2transistor.png** — 方案二（推荐）：2 管 16 MHz 振荡 + 直耦射极跟随缓冲输出（充分利用拆出的 2 颗 2.2 kΩ 电阻和 2 颗
+  MMBT3904，低阻缓冲带载不丢振）。
+  4. **README.md** — 完整项目说明文档，包含拆件避坑指南、两套方案电路图嵌入、完整 BOM 物料表、MMBT3904
+  引脚识别、高频焊接要点、万用表/示波器调试排障表及 5V 方波整形建议。
+────────────────────────────────────────────────────────────
+> 生成电路的代码也写进去 scripts
+  。还有计算过程清除写到文档里面：放大倍数计算，起振条件，正反馈条件判断，等一步步计算，而且电阻为什么这样配置等等。写到docs！
+
+○ Thought for 4m 1s (Calculated values confirm total validity across all five sections. Negative resistance yields positive resistance...)
+● Edited 2 files (generate_diagrams.py, analyze_oscillator.py)
+● Ran (python3 scripts/analyze_oscillator.py && echo "" && python3 scripts/generate_diagrams.py)
+… 5 more actions (1 read, 2 edits, 2 commands) …
+● Edited 2 files (circuit_design_and_calculations.md, README.md)
+● Ran (find /Users/xlisp/PyPro/simple-zhendang -maxdepth 2 -not -path '*/.*' | sort) (ctrl+o to expand)
+
+  已全部整理并实跑验证完成：
+
+  新增文件
+
+  1. scripts/ 目录（可一键复现脚本）
+      • scripts/generate_diagrams.py：重新生成 board_salvage.png、schematic_1transistor.png、schematic_2transistor.png（支持 --svg
+      同时导出矢量图）。
+      • scripts/analyze_oscillator.py：零外部依赖（仅 Python
+      标准库）的完整数值验证脚本，实算直流偏置、高频放大倍数、巴克豪森零相移环路增益、负阻裕量、容值扫描及方案一/二带载对比。
+  2. docs/ 目录（一步步理论推导与计算文档）
+      • docs/circuit_design_and_calculations.md：
+          • 电阻配置推导：为什么采用集电极-基极自偏置、为什么 Rb ≈ 100 × Rc（2.2 kΩ / 220 kΩ 使 V_C ≈ 2.41 V 居中对抗 β ∈ [60, 300]
+          离散），并用反例定量对比 Rb = 2.2 kΩ（临近饱和且负阻翻正 +131.9 Ω）与 Rb = 2.2 MΩ（偏截止）；以及 Q2 射极电阻 Re2 = 2.2 kΩ
+          的直耦偏置与 rₒᵤₜ ≈ 48 Ω 计算。
+          • 放大倍数计算：逐步求 gₘ = 45.19 mS、r_π = 3.32 kΩ、C_π = 20.0 pF，低频 |Aᵥ₀| = 99.4（39.9 dB），16 MHz 带载实际开环增益 Aᵥ =
+          21.91∠157.0°，以及缓冲级 |Aᵥ₂| = 0.92 ∼ 0.98。
+          • 正反馈条件判断：共射反相 180° + C₂ 容性滞后 23.0°（∠Aᵥ = 157.0°）与 π 型晶体感性网络相移（∠β_{fb} = 203.0°）相加严格等于 360.
+          0° ≡ 0°。
+          • 双重起振条件验证：巴克豪森环路增益 |T| = 17.54 ≫ 1 + 负阻法 |R_{neg}| = 822.2 Ω ≈ 16.4 × Rₘ，并给出 C1=C2=0.1 µF 导致负阻跌至
+          0.000 Ω 的数学反证与晶振激励功率校核（P_{drive} ≈ 177 μW，安全）。
+
+  3. **README.md**：已补充 docs/ 文档链接、scripts/ 运行命令与完整目录树。
 ```
+
