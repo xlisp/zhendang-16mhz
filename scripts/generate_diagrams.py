@@ -903,6 +903,7 @@ def main() -> None:
     parser = argparse.ArgumentParser(description="生成 16 MHz 晶体振荡器拆件图、原理图与万能板焊接图")
     parser.add_argument("--chrome", default=None, help="自定义 Chrome/Chromium 可执行文件路径")
     parser.add_argument("--svg", action="store_true", help="同时导出独立 SVG 矢量图到项目根目录")
+    parser.add_argument("--only", default=None, help="仅生成指定名称的一张图（如 perfboard_layout）")
     args = parser.parse_args()
 
     chrome_bin = find_chrome(args.chrome)
@@ -918,6 +919,8 @@ def main() -> None:
     ]
 
     for name, svg_content, width, height, bg in jobs:
+        if args.only and name != args.only:
+            continue
         out_png = ROOT_DIR / f"{name}.png"
         html_content = wrap_html(svg_content, width, height, bg)
         render_html_to_png(chrome_bin, html_content, out_png, width, height)
