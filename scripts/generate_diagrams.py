@@ -573,8 +573,334 @@ def build_schematic_2_svg() -> str:
 </svg>"""
 
 
+# =============================================================================
+# 图 4：50x70mm 万能板（2.54mm 间距）实物摆放 + 背面镜像焊锡连线图
+# =============================================================================
+
+def build_perfboard_layout_svg() -> str:
+    cols = 15  # C1 .. C15
+    rows = 8   # R1 .. R8
+
+    def render_board_grid(ox: float, oy: float, pitch: float, mirror: bool = False) -> tuple[str, object]:
+        """绘制逼真的绿色双面喷锡万能板底板与坐标标注。"""
+        bw = (cols + 1) * pitch
+        bh = (rows + 1) * pitch
+        parts = [
+            f'<rect x="{ox}" y="{oy}" width="{bw}" height="{bh}" rx="10" fill="#166534" stroke="#14532d" stroke-width="2.5"/>',
+            f'<rect x="{ox + 5}" y="{oy + 5}" width="{bw - 10}" height="{bh - 10}" rx="7" fill="none" stroke="#22c55e" stroke-opacity="0.28" stroke-width="1"/>',
+        ]
+
+        def pt(c: int, r: int) -> tuple[float, float]:
+            eff_c = (cols + 1 - c) if mirror else c
+            return ox + eff_c * pitch, oy + r * pitch
+
+        # 列号 C1..C15
+        for c in range(1, cols + 1):
+            px, _ = pt(c, 1)
+            parts.append(
+                f'<text x="{px:.1f}" y="{oy + 14:.1f}" text-anchor="middle" fill="#bbf7d0" '
+                f'font-size="10.5" font-weight="700" font-family="monospace">C{c}</text>'
+            )
+        # 行号 R1..R8
+        for r in range(1, rows + 1):
+            _, py = pt(1, r)
+            parts.append(
+                f'<text x="{ox + 15:.1f}" y="{py + 4:.1f}" text-anchor="middle" fill="#bbf7d0" '
+                f'font-size="10.5" font-weight="700" font-family="monospace">R{r}</text>'
+            )
+        # 独立喷锡圆焊盘
+        pad_r = pitch * 0.34
+        hole_r = pitch * 0.15
+        for r in range(1, rows + 1):
+            for c in range(1, cols + 1):
+                px, py = pt(c, r)
+                parts.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{pad_r:.1f}" fill="#cbd5e1" stroke="#94a3b8" stroke-width="1"/>')
+                parts.append(f'<circle cx="{px:.1f}" cy="{py:.1f}" r="{hole_r:.1f}" fill="#0f172a"/>')
+        return "\n".join(parts), pt
+
+    # 所有焊锡连线定义（与 analyze_oscillator / 网表严格一致）
+    nets = [
+        ("+5V", "#ef4444", [((c, 2), (c + 1, 2)) for c in range(2, 11)] + [((11, 2), (11, 3))]),
+        ("GND", "#e2e8f0", [((c, 7), (c + 1, 7)) for c in range(2, 14)]
+         + [((3, r), (3, r + 1)) for r in range(3, 7)]
+         + [((9, 6), (9, 7)), ((12, 6), (12, 7))]),
+        ("Node B", "#fb923c", [((4, r), (4, r + 1)) for r in range(3, 6)]
+         + [((c, 6), (c + 1, 6)) for c in range(4, 8)]),
+        ("Node C", "#38bdf8", [((8, 3), (8, 4)), ((8, 4), (8, 5)),
+         ((8, 4), (9, 4)), ((9, 4), (10, 4)), ((10, 4), (11, 4)), ((10, 4), (10, 5))]),
+        ("Node E2", "#4ade80", [((12, 4), (12, 5))]),
+        ("OUT", "#c084fc", [((13, 5), (14, 5))]),
+    ]
+
+    # ---------- 上半区：正面元件摆放图（Top View） ----------
+    pitch_top = 48.0
+    top_ox, top_oy = 28.0, 92.0
+    top_grid_svg, tpt = render_board_grid(top_ox, top_oy, pitch_top, mirror=False)
+
+    # 半透明底层走线预览（帮助理解连接关系）
+    top_preview = []
+    for _, color, segs in nets:
+        for p1, p2 in segs:
+            x1, y1 = tpt(*p1)
+            x2, y2 = tpt(*p2)
+            top_preview.append(
+                f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
+                f'stroke="{color}" stroke-width="6" stroke-opacity="0.32" stroke-linecap="round"/>'
+            )
+
+    def draw_0603(p1: tuple[int, int], p2: tuple[int, int], body_fill: str, label: str, sub: str, label_dx: float = 0, label_dy: float = 0) -> str:
+        x1, y1 = tpt(*p1)
+        x2, y2 = tpt(*p2)
+        xm, ym = (x1 + x2) / 2, (y1 + y2) / 2
+        horiz = abs(x2 - x1) > abs(y2 - y1)
+        if horiz:
+            bw, bh = 30, 16
+            cap1 = f'<rect x="{xm - bw/2}" y="{ym - bh/2}" width="6" height="{bh}" rx="1.5" fill="#e2e8f0"/>'
+            cap2 = f'<rect x="{xm + bw/2 - 6}" y="{ym - bh/2}" width="6" height="{bh}" rx="1.5" fill="#e2e8f0"/>'
+        else:
+            bw, bh = 16, 30
+            cap1 = f'<rect x="{xm - bw/2}" y="{ym - bh/2}" width="{bw}" height="6" rx="1.5" fill="#e2e8f0"/>'
+            cap2 = f'<rect x="{xm - bw/2}" y="{ym + bh/2 - 6}" width="{bw}" height="6" rx="1.5" fill="#e2e8f0"/>'
+        return "\n".join([
+            f'<rect x="{xm - bw/2}" y="{ym - bh/2}" width="{bw}" height="{bh}" rx="2.5" fill="{body_fill}" stroke="#0f172a" stroke-width="1.5"/>',
+            cap1, cap2,
+            f'<text x="{xm + label_dx:.1f}" y="{ym + label_dy:.1f}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" stroke="#0f172a" stroke-width="2.6" paint-order="stroke">{label}</text>',
+            f'<text x="{xm + label_dx:.1f}" y="{ym + label_dy + 13:.1f}" text-anchor="middle" fill="#fde047" font-size="10" font-weight="700" stroke="#0f172a" stroke-width="2.4" paint-order="stroke">{sub}</text>',
+        ])
+
+    def draw_sot23_on_board(c_pad: tuple[int, int], b_pad: tuple[int, int], e_pad: tuple[int, int], keepout: tuple[int, int], name: str) -> str:
+        cx_p, cy_p = tpt(*c_pad)
+        bx_p, by_p = tpt(*b_pad)
+        ex_p, ey_p = tpt(*e_pad)
+        kx_p, ky_p = tpt(*keepout)
+        # SOT-23 中心放在三孔偏右微调位置，脚正好压住三焊盘
+        ox_s = bx_p + pitch_top * 0.34
+        oy_s = cy_p + pitch_top * 0.52
+        return "\n".join([
+            # 空焊盘禁止连线标记
+            f'<circle cx="{kx_p:.1f}" cy="{ky_p:.1f}" r="11" fill="none" stroke="#f87171" stroke-width="1.6" stroke-dasharray="3,2"/>',
+            f'<text x="{kx_p:.1f}" y="{ky_p + 4:.1f}" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="700">空</text>',
+            # 3 个金属引脚
+            f'<rect x="{ox_s - 4:.1f}" y="{oy_s - 25:.1f}" width="8" height="10" rx="1" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>',
+            f'<rect x="{ox_s - 20:.1f}" y="{oy_s + 14:.1f}" width="8" height="10" rx="1" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>',
+            f'<rect x="{ox_s + 12:.1f}" y="{oy_s + 14:.1f}" width="8" height="10" rx="1" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>',
+            # 黑色 SOT-23 本体
+            f'<rect x="{ox_s - 24:.1f}" y="{oy_s - 15:.1f}" width="48" height="30" rx="3" fill="#0f172a" stroke="#94a3b8" stroke-width="1.5"/>',
+            f'<text x="{ox_s:.1f}" y="{oy_s + 4:.1f}" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">{name}</text>',
+            # C/B/E 标注
+            f'<text x="{cx_p - 18:.1f}" y="{cy_p + 4:.1f}" text-anchor="end" fill="#fca5a5" font-size="10.5" font-weight="700" stroke="#0f172a" stroke-width="2.5" paint-order="stroke">C</text>',
+            f'<text x="{bx_p - 18:.1f}" y="{by_p + 4:.1f}" text-anchor="end" fill="#93c5fd" font-size="10.5" font-weight="700" stroke="#0f172a" stroke-width="2.5" paint-order="stroke">B</text>',
+            f'<text x="{ex_p + 18:.1f}" y="{ey_p + 4:.1f}" text-anchor="start" fill="#86efac" font-size="10.5" font-weight="700" stroke="#0f172a" stroke-width="2.5" paint-order="stroke">E</text>',
+        ])
+
+    top_comps = []
+    # 1. Rb (220k 1/4W 色环直插电阻) across (4,3) - (8,3)
+    x1, y1 = tpt(4, 3)
+    x2, y2 = tpt(8, 3)
+    xm, ym = (x1 + x2) / 2, y1
+    top_comps.append(f"""
+      <line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" stroke="#e2e8f0" stroke-width="3.5"/>
+      <rect x="{xm - 50:.1f}" y="{ym - 11:.1f}" width="100" height="22" rx="7" fill="#d6b485" stroke="#78350f" stroke-width="1.5"/>
+      <rect x="{xm - 34:.1f}" y="{ym - 11:.1f}" width="7" height="22" fill="#dc2626"/>
+      <rect x="{xm - 18:.1f}" y="{ym - 11:.1f}" width="7" height="22" fill="#dc2626"/>
+      <rect x="{xm - 2:.1f}" y="{ym - 11:.1f}" width="7" height="22" fill="#eab308"/>
+      <rect x="{xm + 24:.1f}" y="{ym - 11:.1f}" width="7" height="22" fill="#ca8a04"/>
+      <text x="{xm:.1f}" y="{ym - 16:.1f}" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700" stroke="#0f172a" stroke-width="2.6" paint-order="stroke">Rb: 220kΩ 直插 (红红黄金)</text>
+    """)
+
+    # 2. Y1 (16MHz 49SMD 贴片晶振) across (4,4) - (8,4)
+    x1, y1 = tpt(4, 4)
+    x2, y2 = tpt(8, 4)
+    xm, ym = (x1 + x2) / 2, y1
+    top_comps.append(f"""
+      <rect x="{x1 - 7:.1f}" y="{ym - 5:.1f}" width="{x2 - x1 + 14:.1f}" height="10" rx="2" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
+      <rect x="{xm - 76:.1f}" y="{ym - 17:.1f}" width="152" height="34" rx="14" fill="#1e293b" stroke="#64748b" stroke-width="1.5"/>
+      <rect x="{xm - 68:.1f}" y="{ym - 13:.1f}" width="136" height="26" rx="11" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5"/>
+      <text x="{xm:.1f}" y="{ym + 4:.1f}" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">Y1: 16.000 MHz</text>
+    """)
+
+    # 3. C1 & C2 (33pF 老式黄色直插瓷片电容) across (4,5)-(4,7) and (10,5)-(10,7)
+    for cname, p_top, p_bot, ldx, ldy in [("C1", (4, 5), (4, 7), -42, 4), ("C2", (10, 5), (10, 7), 0, -25)]:
+        xt, yt = tpt(*p_top)
+        xb, yb = tpt(*p_bot)
+        ym_c = (yt + yb) / 2
+        top_comps.append(f"""
+          <line x1="{xt:.1f}" y1="{yt:.1f}" x2="{xb:.1f}" y2="{yb:.1f}" stroke="#e2e8f0" stroke-width="3"/>
+          <ellipse cx="{xt:.1f}" cy="{ym_c:.1f}" rx="14" ry="20" fill="#f59e0b" stroke="#92400e" stroke-width="1.8"/>
+          <text x="{xt:.1f}" y="{ym_c + 4:.1f}" text-anchor="middle" fill="#451a03" font-size="11.5" font-weight="700">33</text>
+          <text x="{xt + ldx:.1f}" y="{ym_c + ldy:.1f}" text-anchor="middle" fill="#fde047" font-size="11" font-weight="700" stroke="#0f172a" stroke-width="2.6" paint-order="stroke">{cname} 33pF</text>
+        """)
+
+    # 4. 0603 SMD parts: C3, Rc, Re2, Cout
+    top_comps.append(draw_0603((3, 2), (3, 3), "#92400e", "C3", "0.1µF", label_dx=34, label_dy=-4))
+    top_comps.append(draw_0603((8, 2), (8, 3), "#1e293b", "Rc", "2.2k", label_dx=34, label_dy=-2))
+    top_comps.append(draw_0603((12, 5), (12, 6), "#1e293b", "Re2", "2.2k", label_dx=36, label_dy=4))
+    top_comps.append(draw_0603((12, 5), (13, 5), "#92400e", "Cout", "0.1µF", label_dx=4, label_dy=-22))
+
+    # 5. SOT-23 Q1 & Q2
+    top_comps.append(draw_sot23_on_board((8, 5), (8, 6), (9, 6), (9, 5), "Q1"))
+    top_comps.append(draw_sot23_on_board((11, 3), (11, 4), (12, 4), (12, 3), "Q2"))
+
+    # 6. I/O 端口焊盘高亮
+    io_pins = [
+        ((2, 2), "+5V", "#ef4444", -2, -18),
+        ((2, 7), "GND", "#f8fafc", -2, 25),
+        ((14, 5), "OUT", "#c084fc", 0, -18),
+        ((14, 7), "OUT地", "#f8fafc", 0, 25),
+    ]
+    for p, txt, col, dx, dy in io_pins:
+        px, py = tpt(*p)
+        top_comps.append(
+            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="12" fill="none" stroke="{col}" stroke-width="2.8"/>'
+            f'<text x="{px + dx:.1f}" y="{py + dy:.1f}" text-anchor="middle" fill="{col}" font-size="12" font-weight="700" stroke="#0f172a" stroke-width="2.8" paint-order="stroke">{txt}</text>'
+        )
+
+    # 方案一 / 方案二分界虚线
+    div_x = (tpt(10, 1)[0] + tpt(11, 1)[0]) / 2
+    stage_divider = f"""
+      <line x1="{div_x:.1f}" y1="{top_oy + 22:.1f}" x2="{div_x:.1f}" y2="{top_oy + 9*pitch_top - 10:.1f}" stroke="#fde047" stroke-width="1.8" stroke-dasharray="6,4"/>
+      <text x="{div_x - 8:.1f}" y="{top_oy + 9*pitch_top - 16:.1f}" text-anchor="end" fill="#fde047" font-size="11" font-weight="700">◄ 只焊左侧 = 方案一 (1管版)</text>
+      <text x="{div_x + 8:.1f}" y="{top_oy + 9*pitch_top - 16:.1f}" text-anchor="start" fill="#93c5fd" font-size="11" font-weight="700">加焊右侧 = 方案二 (推荐) ►</text>
+    """
+
+    # ---------- 下半区左：背面镜像焊锡连线图（Bottom View） ----------
+    pitch_bot = 40.0
+    bot_ox, bot_oy = 28.0, 560.0
+    bot_grid_svg, bpt = render_board_grid(bot_ox, bot_oy, pitch_bot, mirror=True)
+
+    bot_traces = []
+    for _, color, segs in nets:
+        for p1, p2 in segs:
+            x1, y1 = bpt(*p1)
+            x2, y2 = bpt(*p2)
+            bot_traces.append(
+                f'<line x1="{x1:.1f}" y1="{y1:.1f}" x2="{x2:.1f}" y2="{y2:.1f}" '
+                f'stroke="{color}" stroke-width="7" stroke-linecap="round" stroke-opacity="0.92"/>'
+            )
+    # 背面标出直插元件穿出的引脚点与 I/O 点
+    bot_markers = [
+        ((2, 2), "+5V", "#fecaca", 0, -14),
+        ((2, 7), "GND", "#ffffff", 0, 22),
+        ((14, 5), "OUT", "#e9d5ff", -4, -14),
+        ((14, 7), "OUT地", "#ffffff", -4, 22),
+        ((4, 3), "Rb", "#fde047", 0, -14),
+        ((8, 3), "Rb", "#fde047", 0, -14),
+        ((4, 5), "C1", "#fde047", 18, 4),
+        ((10, 5), "C2", "#fde047", -18, 4),
+    ]
+    for p, txt, col, dx, dy in bot_markers:
+        px, py = bpt(*p)
+        bot_traces.append(
+            f'<circle cx="{px:.1f}" cy="{py:.1f}" r="5.5" fill="#0f172a" stroke="{col}" stroke-width="2"/>'
+            f'<text x="{px + dx:.1f}" y="{py + dy:.1f}" text-anchor="middle" fill="{col}" font-size="10.5" font-weight="700" stroke="#0f172a" stroke-width="2.6" paint-order="stroke">{txt}</text>'
+        )
+
+    # ---------- 右侧辅助区：SOT-23 放大切图 + 5 步焊接流程 ----------
+    return f"""<svg width="1340" height="950" viewBox="0 0 1340 950" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1340" height="950" fill="#0f172a"/>
+  <rect x="0" y="0" width="1340" height="58" fill="#1e293b"/>
+  <text x="28" y="37" fill="#f8fafc" font-size="21" font-weight="700">50×70 mm 万能板（2.54 mm 间距）实物焊接对照图</text>
+  <text x="1312" y="36" text-anchor="end" fill="#4ade80" font-size="13" font-weight="600">双面通孔绿板 · 零交叉零飞线 · 仅占 14×7 格（35×18 mm）</text>
+
+  <!-- 上半区标题 -->
+  <text x="28" y="82" fill="#f8fafc" font-size="15.5" font-weight="700">① 正面视图（Top View）：贴片焊正面，直插元件从正面插入（半透明彩线为背面连线透视）</text>
+  {top_grid_svg}
+  {"".join(top_preview)}
+  {"".join(top_comps)}
+  {stage_divider}
+
+  <!-- 右上：SOT-23 跨 3 焊盘放大示意 -->
+  <g transform="translate(822, 92)">
+    <rect width="490" height="226" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="1.8"/>
+    <text x="20" y="30" fill="#38bdf8" font-size="15" font-weight="700">关键技巧：SOT-23 (MMBT3904) 怎么焊在 2.54mm 万能板上？</text>
+    <!-- 放大 2x2 焊盘示意 -->
+    <g transform="translate(36, 56)">
+      <rect x="0" y="0" width="144" height="144" rx="8" fill="#166534" stroke="#22c55e" stroke-width="1.5"/>
+      <!-- 4 pads: (38,38)=C, (106,38)=空, (38,106)=B, (106,106)=E -->
+      <circle cx="38" cy="38" r="24" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/><circle cx="38" cy="38" r="10" fill="#0f172a"/>
+      <circle cx="106" cy="38" r="24" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2" fill-opacity="0.45"/><circle cx="106" cy="38" r="10" fill="#0f172a"/>
+      <circle cx="38" cy="106" r="24" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/><circle cx="38" cy="106" r="10" fill="#0f172a"/>
+      <circle cx="106" cy="106" r="24" fill="#cbd5e1" stroke="#94a3b8" stroke-width="2"/><circle cx="106" cy="106" r="10" fill="#0f172a"/>
+      <text x="106" y="42" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="700">留空</text>
+      <!-- SOT-23 body (center at 61, 73) -->
+      <rect x="54" y="34" width="14" height="16" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+      <rect x="30" y="96" width="14" height="16" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+      <rect x="78" y="96" width="14" height="16" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="1.5"/>
+      <rect x="24" y="48" width="74" height="50" rx="5" fill="#0f172a" stroke="#94a3b8" stroke-width="2"/>
+      <text x="61" y="78" text-anchor="middle" fill="#f8fafc" font-size="14" font-weight="700" font-family="monospace">1AM</text>
+      <!-- Pin labels -->
+      <text x="38" y="13" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700" stroke="#0f172a" stroke-width="2.5" paint-order="stroke">3:C</text>
+      <text x="38" y="140" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="700" stroke="#0f172a" stroke-width="2.5" paint-order="stroke">1:B</text>
+      <text x="106" y="140" text-anchor="middle" fill="#86efac" font-size="12" font-weight="700" stroke="#0f172a" stroke-width="2.5" paint-order="stroke">2:E</text>
+    </g>
+    <!-- 右边说明文字 -->
+    <text x="200" y="74" fill="#e2e8f0" font-size="13">• SOT-23 下方两脚距 1.9 mm，</text>
+    <text x="210" y="94" fill="#e2e8f0" font-size="13">刚好压住相邻两焊盘内侧边缘！</text>
+    <text x="200" y="120" fill="#e2e8f0" font-size="13">• 上方 C 脚刚好搭在左上角焊盘。</text>
+    <text x="200" y="146" fill="#fca5a5" font-size="13" font-weight="700">• 右上角焊盘必须留空不连线！</text>
+    <text x="200" y="172" fill="#94a3b8" font-size="12.5">焊接手法：先给 B 焊盘点一点锡，</text>
+    <text x="200" y="191" fill="#94a3b8" font-size="12.5">镊子夹住对齐固定 1 脚，再焊另外 2 脚。</text>
+  </g>
+
+  <!-- 右中：色线图例 + 0603/直插说明 -->
+  <g transform="translate(822, 336)">
+    <rect width="490" height="188" rx="12" fill="#1e293b" stroke="#475569" stroke-width="1.5"/>
+    <text x="20" y="28" fill="#f8fafc" font-size="15" font-weight="700">焊锡连线颜色说明（6 条独立网络，零交叉）</text>
+    <line x1="20" y1="40" x2="470" y2="40" stroke="#334155" stroke-width="1"/>
+    <line x1="24" y1="62" x2="64" y2="62" stroke="#ef4444" stroke-width="6" stroke-linecap="round"/>
+    <text x="76" y="67" fill="#fecaca" font-size="13" font-weight="700">+5V 电源线</text>
+    <text x="172" y="67" fill="#cbd5e1" font-size="12.5">R2 行 C2~C11，C11 向下 1 格接 Q2.C</text>
+
+    <line x1="24" y1="88" x2="64" y2="88" stroke="#e2e8f0" stroke-width="6" stroke-linecap="round"/>
+    <text x="76" y="93" fill="#f8fafc" font-size="13" font-weight="700">GND 地线</text>
+    <text x="172" y="93" fill="#cbd5e1" font-size="12.5">R7 整行 C2~C14 + 3 条竖支线接元件地</text>
+
+    <line x1="24" y1="114" x2="64" y2="114" stroke="#fb923c" stroke-width="6" stroke-linecap="round"/>
+    <text x="76" y="119" fill="#fed7aa" font-size="13" font-weight="700">Node B (基极)</text>
+    <text x="172" y="119" fill="#cbd5e1" font-size="12.5">L 型连线：接 Rb左、Y1左、C1上、Q1.B</text>
+
+    <line x1="24" y1="140" x2="64" y2="140" stroke="#38bdf8" stroke-width="6" stroke-linecap="round"/>
+    <text x="76" y="145" fill="#bae6fd" font-size="13" font-weight="700">Node C (集电极)</text>
+    <text x="172" y="145" fill="#cbd5e1" font-size="12.5">接 Rc下、Rb右、Y1右、Q1.C、C2上、Q2.B</text>
+
+    <line x1="24" y1="166" x2="64" y2="166" stroke="#4ade80" stroke-width="6" stroke-linecap="round"/>
+    <text x="76" y="171" fill="#bbf7d0" font-size="13" font-weight="700">E2 / OUT</text>
+    <text x="172" y="171" fill="#cbd5e1" font-size="12.5">绿线连 Q2.E~Re2/Cout；紫线引出 OUT</text>
+  </g>
+
+  <!-- 下半区左：背面镜像焊锡连线图 -->
+  <text x="28" y="548" fill="#fde047" font-size="15.5" font-weight="700">② 背面视图（Bottom View，已左右镜像！把板子像翻书一样翻过来，直接照着拖焊锡）</text>
+  {bot_grid_svg}
+  {"".join(bot_traces)}
+
+  <!-- 下半区右：手把手 5 步焊接步骤 -->
+  <g transform="translate(700, 560)">
+    <rect width="612" height="360" rx="12" fill="#1e293b" stroke="#22c55e" stroke-width="1.8"/>
+    <text x="22" y="34" fill="#4ade80" font-size="16" font-weight="700">手把手焊接顺序（照着 5 步走，一次成功）</text>
+    <line x1="22" y1="48" x2="590" y2="48" stroke="#334155" stroke-width="1"/>
+
+    <text x="22" y="76" fill="#f8fafc" font-size="13.5" font-weight="700">第 1 步：先焊正面所有贴片（小件先焊，手不挡）</text>
+    <text x="34" y="98" fill="#cbd5e1" font-size="12.5">• 焊 0603 器件：C3 (C3,R2-R3)、Rc (C8,R2-R3)、Re2 (C12,R5-R6)、Cout (C12-C13,R5)</text>
+    <text x="34" y="117" fill="#cbd5e1" font-size="12.5">• 焊 2 颗 MMBT3904：Q1 和 Q2 按右上放大图对齐 3 脚，切记右上空焊盘别连锡</text>
+    <text x="34" y="136" fill="#cbd5e1" font-size="12.5">• 焊 16 MHz 晶振 Y1：两端金属脚焊在 (C4,R4) 和 (C8,R4)，加热别超过 3 秒</text>
+
+    <text x="22" y="166" fill="#f8fafc" font-size="13.5" font-weight="700">第 2 步：正面插入 3 颗传统直插元件（引脚留着别急剪！）</text>
+    <text x="34" y="188" fill="#cbd5e1" font-size="12.5">• 插 Rb (220kΩ) 到 (C4,R3) 和 (C8,R3)；插 C1 (33pF) 到 (C4,R5) 和 (C4,R7)</text>
+    <text x="34" y="207" fill="#cbd5e1" font-size="12.5">• 插 C2 (33pF) 到 (C10,R5) 和 (C10,R7)（若电容脚距仅 1 格 2.54mm，可把</text>
+    <text x="44" y="224" fill="#94a3b8" font-size="12">C1 插 (C4,R6)-(C4,R7)，C2 向下多连 1 格到 (C10,R6) 再插 (C10,R6)-(C10,R7)）</text>
+
+    <text x="22" y="252" fill="#f8fafc" font-size="13.5" font-weight="700">第 3 步：翻到背面，照「图②」用废引脚躺平拖焊锡连线</text>
+    <text x="34" y="274" fill="#cbd5e1" font-size="12.5">• 剪下的电阻/电容废引脚别扔！顺着红/灰/橙/蓝/绿/紫线摆平在背面上锡，</text>
+    <text x="44" y="292" fill="#cbd5e1" font-size="12.5">比纯堆焊锡更牢固、更美观、绝不虚焊！双面过孔会自动导通到正面贴片。</text>
+
+    <text x="22" y="320" fill="#fde047" font-size="13.5" font-weight="700">第 4~5 步：通电前必测短路 → 接 5V 电源测波形</text>
+    <text x="34" y="342" fill="#cbd5e1" font-size="12.5">• 万用表蜂鸣档测 +5V 与 GND 不短路 → 接 5V 测 Q1.C≈2.4V、Q2.E≈1.7V → OUT 出 16MHz！</text>
+  </g>
+</svg>"""
+
+
 def main() -> None:
-    parser = argparse.ArgumentParser(description="生成 16 MHz 晶体振荡器拆件图与原理图")
+    parser = argparse.ArgumentParser(description="生成 16 MHz 晶体振荡器拆件图、原理图与万能板焊接图")
     parser.add_argument("--chrome", default=None, help="自定义 Chrome/Chromium 可执行文件路径")
     parser.add_argument("--svg", action="store_true", help="同时导出独立 SVG 矢量图到项目根目录")
     args = parser.parse_args()
@@ -588,6 +914,7 @@ def main() -> None:
         ("board_salvage", build_board_salvage_svg(board_src), 1120, 760, "#0f172a"),
         ("schematic_1transistor", build_schematic_1_svg(), 1080, 620, "#ffffff"),
         ("schematic_2transistor", build_schematic_2_svg(), 1240, 660, "#ffffff"),
+        ("perfboard_layout", build_perfboard_layout_svg(), 1340, 950, "#0f172a"),
     ]
 
     for name, svg_content, width, height, bg in jobs:
