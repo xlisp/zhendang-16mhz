@@ -187,7 +187,8 @@
 
 既然 **方案二（5V 供电，`1.5 Vpp` 输出）** 已经实板验证成功，我们就可以直接把它当作**高精度 16.000 MHz 载波源**，在 `OUT` 后端接上 **AM 调幅发射扩展板**，并在另一端搭建一台 **16 MHz Cascode 高放接收机**，做出一套室内 `3 ~ 15 米` 清晰通话的简易无线语音系统！
 
-> **完整原理推导、手绕电感教程、完整 BOM、示波器 6 测试点逐级调试与双向对讲/全双工升级方案**，请详见深度实战文档：**[docs/wireless_am_voice_transceiver.md](./docs/wireless_am_voice_transceiver.md)**。
+> **完整原理推导、手绕电感教程、示波器 6 测试点逐级调试与双向对讲/全双工升级方案**，请详见 **[docs/wireless_am_voice_transceiver.md](./docs/wireless_am_voice_transceiver.md)**；  
+> **去重版精准采购清单（已剔除你手头现有的 MMBT3904、全套电阻与 33 pF 电容，附淘宝直搜关键词）**，请详见 **[docs/shopping_list_wireless_phone.md](./docs/shopping_list_wireless_phone.md)**。
 
 ### 9.1 系统总架构与「单工 → 对讲 → 全双工无线打电话」演进路线
 ![16 MHz 简易无线语音通话系统总架构](./wireless_system_overview.png)
@@ -215,6 +216,7 @@
 | 文档 | 核心主题 |
 | :--- | :--- |
 | **[wireless_am_voice_transceiver.md](./docs/wireless_am_voice_transceiver.md)** | **16 MHz 简易无线语音通话电路实战指南**（基于已验证方案二 5V/1.5Vpp，详解 AM 发射机、Cascode 防自激接收机、1.5 µH 手绕电感、完整 BOM、TDS 2022B 逐点调试与 PTT 对讲/FDD 全双工打电话升级） |
+| **[shopping_list_wireless_phone.md](./docs/shopping_list_wireless_phone.md)** | **无线通话精准采购清单（去重版）**（剔除已有 MMBT3904/电阻/33pF，含淘宝搜索关键词、直插封装避坑指南与对讲/全双工一步到位加购项） |
 | **[circuit_design_and_calculations.md](./docs/circuit_design_and_calculations.md)** | 本 16 MHz 振荡器完整电路推导（Q 点、16 MHz 增益、$360^\circ$ 正反馈、巴克豪森/负阻双判据、`0.1 µF` 反证、3.7 V 实测与 `1×` 探头高频衰减定量分析） |
 | **[oscillator_applications.md](./docs/oscillator_applications.md)** | 振荡电路在电子产品中的应用全景（时钟、射频载波、开关电源、传感、精度阶梯与「低频晶振 + PLL」协同架构） |
 | **[wireless_mouse_architecture.md](./docs/wireless_mouse_architecture.md)** | 拆解你的 2.4G 无线鼠标（对照 `shubiao.png` 解码 `BK2452`、光学传感器、PCB 天线及 `16 MHz` 晶振的四大核心作用） |
@@ -264,6 +266,7 @@ python3 scripts/generate_wireless_diagrams.py --svg
 ├── 1x-方案2测试.png                                    # 方案二 3.7V 1× 探头重载验证波形（15.9985 MHz）
 ├── docs/
 │   ├── wireless_am_voice_transceiver.md               # 16 MHz 简易无线语音通话电路（发射+接收+对讲/全双工）全指南
+│   ├── shopping_list_wireless_phone.md                # 无线通话去重版精准采购清单（含淘宝关键词与加购项）
 │   ├── circuit_design_and_calculations.md             # 完整电路分析、放大倍数、起振计算与实测对照
 │   ├── oscillator_applications.md                     # 振荡电路在现代电子产品中的应用全景
 │   ├── wireless_mouse_architecture.md                 # 2.4G 无线鼠标整机原理与 16MHz 晶振深度解析
