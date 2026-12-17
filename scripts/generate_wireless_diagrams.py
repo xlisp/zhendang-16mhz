@@ -1030,6 +1030,301 @@ def build_am_receiver_svg() -> str:
 </svg>"""
 
 
+def build_am_receiver_usb_speaker_svg() -> str:
+    """极简零芯片版接收端：无 LM386、无电位器、无微调电容，纯 MMBT3904×3 直推 USB 有源音箱 AUX 口！"""
+    w, h = 1500, 800
+    q6_svg, q6 = svg_npn_bjt(450, 526)
+    q7_svg, q7 = svg_npn_bjt(450, 382)
+    q8_svg, q8 = svg_npn_bjt(996, 444)
+
+    return f"""<svg width="{w}" height="{h}" viewBox="0 0 {w} {h}" xmlns="http://www.w3.org/2000/svg">
+  <rect width="{w}" height="{h}" fill="#ffffff"/>
+  <rect x="0" y="0" width="{w}" height="60" fill="#0f172a"/>
+  <text x="28" y="38" fill="#ffffff" font-size="20.5" font-weight="700">接收端极简版（零芯片 · 现有物料直做）：全 MMBT3904 ×3 直推 USB 音箱 AUX（5V）</text>
+  <text x="1472" y="36" text-anchor="end" fill="#4ade80" font-size="13.5" font-weight="600">免买 LM386 / 电位器 / 喇叭 / 微调电容 · 现有套件直接开焊！</text>
+
+  <!-- 主原理图框 -->
+  <rect x="20" y="76" width="1144" height="702" rx="12" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.6"/>
+
+  <!-- 四个功能分区虚线框 -->
+  <rect x="38" y="152" width="224" height="572" rx="10" fill="#f0fdf4" fill-opacity="0.55" stroke="#16a34a" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="52" y="176" fill="#15803d" font-size="13" font-weight="800">1. 天线选频（拉线圈调频）</text>
+
+  <rect x="276" y="152" width="376" height="572" rx="10" fill="#eff6ff" fill-opacity="0.55" stroke="#2563eb" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="290" y="176" fill="#1d4ed8" font-size="13" font-weight="800">2. Cascode 高放（Q6+Q7，防自激）</text>
+
+  <rect x="666" y="152" width="194" height="572" rx="10" fill="#faf5ff" fill-opacity="0.6" stroke="#8b5cf6" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="680" y="176" fill="#6d28d9" font-size="13" font-weight="800">3. 微偏置 AM 检波</text>
+
+  <rect x="874" y="152" width="274" height="572" rx="10" fill="#fffbeb" fill-opacity="0.6" stroke="#f59e0b" stroke-width="1.6" stroke-dasharray="6,4"/>
+  <text x="888" y="176" fill="#b45309" font-size="13" font-weight="800">4. Q8 音频推级 → USB 音箱</text>
+
+  <!-- 顶部 +5V 电源轨 (y=116) -->
+  {svg_vcc(1008, 116, "+5V (独立充电宝)")}
+  {svg_line(338, 116, 1008, 116, ACCENT_RED, 2.8)}
+  {svg_dot(338, 116, ACCENT_RED)}
+  {svg_dot(462, 116, ACCENT_RED)}
+  {svg_dot(604, 116, ACCENT_RED)}
+  {svg_dot(702, 116, ACCENT_RED)}
+  {svg_dot(1008, 116, ACCENT_RED)}
+
+  <!-- 电源退耦电容 100uF // 0.1uF (x=604) -->
+  {svg_ecap_v(604, 116, 220, plus_top=True)}
+  {svg_line(604, 220, 604, 704, WIRE, 1.8)}
+  {svg_dot(604, 704)}
+  <text x="618" y="206" fill="#0f172a" font-size="11" font-weight="700">100µF</text>
+  <text x="618" y="220" fill="#64748b" font-size="10">//0.1µF</text>
+
+  <!-- ========== 1. 天线调谐输入回路（固定 33pF + 22pF = 55pF，靠拉伸 L2 微调！） ========== -->
+  {svg_antenna(78, 260, ACCENT_BLUE)}
+  <text x="78" y="206" text-anchor="middle" fill="#1d4ed8" font-size="12" font-weight="800">ANT2 (~1m)</text>
+  {svg_line(78, 260, 78, 404, ACCENT_BLUE, 2.4)}
+  {svg_cap_h(78, 134, 404, ACCENT_BLUE)}
+  <text x="106" y="384" text-anchor="middle" fill="#1d4ed8" font-size="11" font-weight="700">C_ant2</text>
+  <text x="106" y="428" text-anchor="middle" fill="#1d4ed8" font-size="11">15 pF</text>
+
+  {svg_line(134, 404, 220, 404, ACCENT_BLUE, 2.4)}
+  {svg_dot(134, 404, ACCENT_BLUE)}
+  {svg_dot(178, 404, ACCENT_BLUE)}
+  {svg_dot(220, 404, ACCENT_BLUE)}
+
+  {svg_inductor_v(134, 404, 554, ACCENT_GREEN)}
+  {svg_line(134, 554, 134, 704)}
+  {svg_dot(134, 704)}
+  <text x="118" y="472" text-anchor="end" fill="#15803d" font-size="12" font-weight="800">L2</text>
+  <text x="118" y="488" text-anchor="end" fill="#15803d" font-size="11" font-weight="700">1.5µH</text>
+  <text x="118" y="502" text-anchor="end" fill="#b45309" font-size="10">拉伸调频</text>
+
+  {svg_cap_v(178, 404, 554)}
+  {svg_line(178, 554, 178, 704)}
+  {svg_dot(178, 704)}
+  <text x="178" y="390" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">33pF</text>
+
+  {svg_cap_v(220, 404, 554, ACCENT_AMBER)}
+  {svg_line(220, 554, 220, 704)}
+  {svg_dot(220, 704)}
+  <text x="220" y="390" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700">22pF</text>
+  <text x="200" y="592" text-anchor="middle" fill="#64748b" font-size="10">(共55pF固定)</text>
+
+  <!-- 耦合电容 Cc6 = 22 pF 到 Q6.B -->
+  {svg_line(220, 404, 244, 404, ACCENT_BLUE, 2.4)}
+  {svg_line(244, 404, 244, 526, ACCENT_BLUE, 2.4)}
+  {svg_cap_h(244, 338, 526, ACCENT_BLUE)}
+  <text x="291" y="506" text-anchor="middle" fill="#1d4ed8" font-size="11.5" font-weight="700">Cc6 = 22 pF</text>
+
+  <!-- ========== 2. Cascode 共射-共基高放 (Q6 + Q7) ========== -->
+  {svg_resistor_v(338, 116, 382)}
+  <text x="322" y="246" text-anchor="end" fill="#0f172a" font-size="11.5" font-weight="700">R1</text>
+  <text x="322" y="262" text-anchor="end" fill="#64748b" font-size="11">22 kΩ</text>
+  {svg_dot(338, 382)}
+  {svg_line(338, 382, q7["B"][0], q7["B"][1])}
+
+  {svg_dot(384, 382)}
+  {svg_cap_v(384, 382, 456, ACCENT_BLUE)}
+  {svg_gnd(384, 456)}
+  <text x="400" y="422" fill="#1d4ed8" font-size="11" font-weight="700">0.1µF</text>
+
+  {svg_resistor_v(338, 382, 526)}
+  <text x="322" y="452" text-anchor="end" fill="#0f172a" font-size="11.5" font-weight="700">R2</text>
+  <text x="322" y="468" text-anchor="end" fill="#64748b" font-size="11">15 kΩ</text>
+  {svg_dot(338, 526)}
+  {svg_line(338, 526, q6["B"][0], q6["B"][1])}
+
+  {svg_resistor_v(338, 526, 704)}
+  <text x="322" y="616" text-anchor="end" fill="#0f172a" font-size="11.5" font-weight="700">R3</text>
+  <text x="322" y="632" text-anchor="end" fill="#64748b" font-size="11">10 kΩ</text>
+  {svg_dot(338, 704)}
+
+  {q7_svg}
+  <text x="484" y="378" fill="#0f172a" font-size="13" font-weight="800">Q7 (共基)</text>
+  <text x="484" y="395" fill="#2563eb" font-size="11.5" font-weight="700">MMBT3904</text>
+
+  {svg_line(462, q7["E"][1], 462, q6["C"][1], WIRE, 2.6)}
+  <rect x="476" y="444" width="84" height="19" rx="4" fill="#eff6ff" stroke="#bfdbfe"/>
+  <text x="518" y="458" text-anchor="middle" fill="#1d4ed8" font-size="10.5" font-weight="700">Vc6≈1.96V</text>
+
+  {q6_svg}
+  <text x="484" y="522" fill="#0f172a" font-size="13" font-weight="800">Q6 (共射)</text>
+  <text x="484" y="539" fill="#2563eb" font-size="11.5" font-weight="700">MMBT3904</text>
+
+  {svg_line(462, q6["E"][1], 462, 584)}
+  {svg_dot(462, 584)}
+  {svg_resistor_v(462, 584, 704)}
+  <text x="446" y="644" text-anchor="end" fill="#0f172a" font-size="12" font-weight="700">Re6</text>
+  <text x="446" y="660" text-anchor="end" fill="#64748b" font-size="11">220 Ω</text>
+  {svg_dot(462, 704)}
+
+  {svg_line(462, 584, 522, 584)}
+  {svg_cap_v(522, 584, 704)}
+  {svg_dot(522, 704)}
+  <text x="538" y="644" fill="#0f172a" font-size="12" font-weight="700">Ce6</text>
+  <text x="538" y="660" fill="#64748b" font-size="11">10 nF (103)</text>
+
+  <!-- Q7 集电极槽路 L3 // 33pF // 22pF -->
+  {svg_line(462, q7["C"][1], 462, 318)}
+  {svg_dot(462, 318, ACCENT_BLUE)}
+  {svg_inductor_v(462, 198, 318, ACCENT_GREEN)}
+  {svg_line(462, 116, 462, 198, ACCENT_RED, 2.4)}
+  {svg_dot(462, 198, ACCENT_RED)}
+  <text x="446" y="252" text-anchor="end" fill="#15803d" font-size="12" font-weight="800">L3</text>
+  <text x="446" y="268" text-anchor="end" fill="#15803d" font-size="11" font-weight="700">1.5µH</text>
+
+  {svg_line(462, 198, 548, 198, ACCENT_RED, 2.4)}
+  {svg_dot(508, 198, ACCENT_RED)}
+  {svg_cap_v(508, 198, 318)}
+  <text x="508" y="190" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">33pF</text>
+
+  {svg_cap_v(548, 198, 318, ACCENT_AMBER)}
+  <text x="548" y="190" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700">22pF</text>
+
+  {svg_line(462, 318, 596, 318, ACCENT_BLUE, 2.6)}
+  <path d="M 596 318 A 8 8 0 0 1 612 318" fill="none" stroke="{ACCENT_BLUE}" stroke-width="2.6"/>
+  {svg_line(612, 318, 636, 318, ACCENT_BLUE, 2.6)}
+  {svg_dot(508, 318, ACCENT_BLUE)}
+  {svg_dot(548, 318, ACCENT_BLUE)}
+  {svg_tp_badge(540, 348, "RX-TP4: 16MHz AM", ACCENT_BLUE)}
+
+  <!-- ========== 3. 微偏置 AM 包络检波 ========== -->
+  {svg_cap_h(636, 702, 318, ACCENT_PURPLE)}
+  <text x="670" y="298" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">Cd1</text>
+  <text x="670" y="342" text-anchor="middle" fill="#64748b" font-size="10.5">100 pF</text>
+
+  {svg_resistor_v(702, 116, 318)}
+  <text x="718" y="214" fill="#7c3aed" font-size="11.5" font-weight="800">R_bias</text>
+  <text x="718" y="230" fill="#7c3aed" font-size="11" font-weight="700">220 kΩ</text>
+  <text x="718" y="245" fill="#64748b" font-size="10">20µA 消死区</text>
+  {svg_dot(702, 318, ACCENT_PURPLE)}
+
+  {svg_diode_h(702, 772, 318, ACCENT_PURPLE)}
+  <text x="735" y="294" text-anchor="middle" fill="#6d28d9" font-size="12.5" font-weight="800">D1</text>
+  <text x="735" y="344" text-anchor="middle" fill="#6d28d9" font-size="9.5" font-weight="700">1N5819/1N4148</text>
+  {svg_dot(772, 318, ACCENT_PURPLE)}
+
+  {svg_resistor_v(772, 318, 476)}
+  {svg_line(772, 476, 772, 704)}
+  {svg_dot(772, 704)}
+  <text x="756" y="394" text-anchor="end" fill="#0f172a" font-size="11.5" font-weight="700">R_det</text>
+  <text x="756" y="410" text-anchor="end" fill="#64748b" font-size="11">10 kΩ</text>
+
+  {svg_line(772, 318, 824, 318, ACCENT_PURPLE, 2.4)}
+  {svg_dot(824, 318, ACCENT_PURPLE)}
+  {svg_cap_v(824, 318, 476, ACCENT_PURPLE)}
+  {svg_line(824, 476, 824, 704)}
+  {svg_dot(824, 704)}
+  <text x="802" y="502" text-anchor="middle" fill="#7c3aed" font-size="11" font-weight="700">C_det</text>
+  <text x="802" y="516" text-anchor="middle" fill="#7c3aed" font-size="10.5" font-weight="700">2.2nF</text>
+  <text x="802" y="529" text-anchor="middle" fill="#64748b" font-size="9.5">(222)</text>
+
+  {svg_tp_badge(798, 278, "RX-TP5: 纯语音", ACCENT_PURPLE)}
+
+  <!-- ========== 4. Q8 单管 AUX 线路放大 → 直插 USB 有源音箱（免 LM386 & 电位器！） ========== -->
+  {svg_line(824, 318, 854, 318, ACCENT_AMBER, 2.4)}
+  {svg_line(854, 318, 854, 444, ACCENT_AMBER, 2.4)}
+  {svg_ecap_h(854, 932, 444, plus_left=True)}
+  <text x="893" y="422" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">Ca1 1µF</text>
+
+  <!-- Q8 自偏置电阻 Rb8 = 470 kΩ (C -> B) -->
+  {svg_line(932, 444, q8["B"][0], q8["B"][1])}
+  {svg_dot(932, 444)}
+  {svg_line(932, 444, 932, 356)}
+  {svg_resistor_h(932, 1008, 356)}
+  <text x="970" y="340" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">Rb8 = 470 kΩ</text>
+  {svg_dot(1008, 356)}
+
+  <!-- Q8 集电极电阻 Rc8 = 4.7 kΩ -->
+  {svg_resistor_v(1008, 116, 356)}
+  <text x="1024" y="236" fill="#0f172a" font-size="12" font-weight="700">Rc8</text>
+  <text x="1024" y="252" fill="#64748b" font-size="11">4.7 kΩ</text>
+  {svg_line(1008, 356, q8["C"][1] if False else 1008, q8["C"][1])}
+
+  {q8_svg}
+  <text x="1028" y="440" fill="#0f172a" font-size="13" font-weight="800">Q8</text>
+  <text x="1028" y="457" fill="#2563eb" font-size="11.5" font-weight="700">MMBT3904</text>
+  <text x="1028" y="473" fill="#b45309" font-size="10.5">~11× 线性推级</text>
+  <text x="1028" y="489" fill="#64748b" font-size="10">Vc8≈2.45V</text>
+
+  <!-- Q8 射极电阻 Re8 = 100 Ω (不旁路，保高输入阻抗+低失真!) -->
+  {svg_resistor_v(1008, q8["E"][1], 704)}
+  <text x="992" y="594" text-anchor="end" fill="#0f172a" font-size="12" font-weight="700">Re8</text>
+  <text x="992" y="610" text-anchor="end" fill="#64748b" font-size="11">100 Ω</text>
+  {svg_dot(1008, 704)}
+
+  <!-- 输出耦合电容 Ca2 = 4.7 uF 到 USB 音箱 3.5mm AUX 线！ -->
+  {svg_line(1008, 356, 1044, 356, ACCENT_GREEN, 2.6)}
+  {svg_ecap_h(1044, 1116, 356, plus_left=True)}
+  <text x="1080" y="334" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="700">Ca2 4.7µF</text>
+  {svg_line(1116, 356, 1134, 356, ACCENT_GREEN, 2.6)}
+  <circle cx="1134" cy="356" r="5" fill="#ffffff" stroke="{ACCENT_GREEN}" stroke-width="2.5"/>
+
+  <!-- 3.5mm AUX 插头去 USB 音箱标注框 -->
+  <rect x="1032" y="520" width="108" height="148" rx="8" fill="#f0fdf4" stroke="#16a34a" stroke-width="2"/>
+  <text x="1086" y="544" text-anchor="middle" fill="#14532d" font-size="12.5" font-weight="800">USB 有源音箱</text>
+  <text x="1086" y="562" text-anchor="middle" fill="#15803d" font-size="11" font-weight="700">3.5mm AUX 线</text>
+  <text x="1086" y="586" text-anchor="middle" fill="#166534" font-size="11">• 左/右声道(尖/环)</text>
+  <text x="1086" y="602" text-anchor="middle" fill="#166534" font-size="11" font-weight="700">→ 接 Ca2 右端</text>
+  <text x="1086" y="624" text-anchor="middle" fill="#475569" font-size="11">• 公共地(最底环)</text>
+  <text x="1086" y="640" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">→ 接本板 GND</text>
+  <text x="1086" y="660" text-anchor="middle" fill="#dc2626" font-size="10" font-weight="700">音箱旋钮调音量!</text>
+  {svg_line(1134, 362, 1134, 520, ACCENT_GREEN, 2.0, dash="4,3")}
+
+  <!-- 公共地线 GND (y=704) -->
+  {svg_line(134, 704, 1086, 704, WIRE, 2.6)}
+  {svg_line(1086, 668, 1086, 704, WIRE, 2.0)}
+  {svg_dot(1086, 704)}
+  {svg_gnd(604, 704)}
+
+  <!-- ================= 右侧实战贴士卡片 ================= -->
+  <!-- 卡片 1：二极管套包怎么挑 D1？ -->
+  <g transform="translate(1182, 76)">
+    <rect width="298" height="172" rx="10" fill="#faf5ff" stroke="#c4b5fd" stroke-width="1.6"/>
+    <text x="16" y="28" fill="#4c1d95" font-size="14" font-weight="800">你的二极管套包怎么挑 D1？</text>
+    <line x1="16" y1="38" x2="282" y2="38" stroke="#ddd6fe" stroke-width="1"/>
+    <text x="16" y="62" fill="#15803d" font-size="12.5" font-weight="800">① 首选：1N5819 / 1N5817 / BAT54</text>
+    <text x="24" y="80" fill="#334155" font-size="11.5">肖特基管（压降低、高频快，检波最灵敏）</text>
+    <text x="16" y="106" fill="#2563eb" font-size="12.5" font-weight="800">② 次选：1N4148（红色小玻璃管）</text>
+    <text x="24" y="124" fill="#334155" font-size="11.5">套包里必有！配合 220kΩ 偏置完全够用</text>
+    <text x="16" y="150" fill="#dc2626" font-size="12.5" font-weight="800">✗ 禁用：1N4007 / 1N5408 整流管</text>
+    <text x="24" y="166" fill="#991b1b" font-size="11">结电容太大、反向恢复慢，16 MHz 检不动！</text>
+  </g>
+
+  <!-- 卡片 2：没买微调电容怎么调准 16 MHz？ -->
+  <g transform="translate(1182, 264)">
+    <rect width="298" height="196" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.6"/>
+    <text x="16" y="28" fill="#14532d" font-size="14" font-weight="800">没微调电容？靠拉伸线圈调频！</text>
+    <line x1="16" y1="38" x2="282" y2="38" stroke="#bbf7d0" stroke-width="1"/>
+    <text x="16" y="60" fill="#15803d" font-size="12" font-weight="700">• 电容套包配固定电容 = 55 pF：</text>
+    <text x="24" y="78" fill="#166534" font-size="11.5">直接用「33 pF + 22 pF 并联」（或单颗 47 pF）</text>
+    <text x="16" y="102" fill="#15803d" font-size="12" font-weight="700">• 线圈绕法（网线/跳线单芯铜丝也能绕！）：</text>
+    <text x="24" y="120" fill="#166534" font-size="11.5">在 8 mm 笔杆上绕 16~18 圈空心线圈</text>
+    <text x="16" y="144" fill="#b45309" font-size="12" font-weight="700">• 看着示波器拿牙签微调：</text>
+    <text x="24" y="162" fill="#334155" font-size="11.5">拉长线圈 → 电感变小（频率↑）</text>
+    <text x="24" y="180" fill="#334155" font-size="11.5">压紧线圈 → 电感变大（频率↓），找最高峰！</text>
+  </g>
+
+  <!-- 卡片 3：USB 音箱防干扰铁律 -->
+  <g transform="translate(1182, 476)">
+    <rect width="298" height="164" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.6"/>
+    <text x="16" y="28" fill="#991b1b" font-size="14" font-weight="800">USB 音箱供电避坑（超级重要！）</text>
+    <line x1="16" y1="38" x2="282" y2="38" stroke="#fecaca" stroke-width="1"/>
+    <text x="16" y="62" fill="#7f1d1d" font-size="12" font-weight="700">• 绝对不要把 USB 音箱与发射机插在</text>
+    <text x="24" y="80" fill="#7f1d1d" font-size="12" font-weight="700">同一个电脑/插排电源上！</text>
+    <text x="16" y="104" fill="#334155" font-size="11.5">正确接法：发射板单独接 1 个充电宝；</text>
+    <text x="16" y="122" fill="#334155" font-size="11.5">接收板 + USB 音箱共用另 1 个充电宝。</text>
+    <text x="16" y="146" fill="#15803d" font-size="11.5" font-weight="700">✓ 这样既彻底隔离地线，又无市电 50Hz 嗡声！</text>
+  </g>
+
+  <!-- 卡片 4：拆耳机驻极体咪头极性识别 -->
+  <g transform="translate(1182, 656)">
+    <rect width="298" height="122" rx="10" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+    <text x="16" y="26" fill="#92400e" font-size="13.5" font-weight="800">拆旧耳机咪头：1 秒辨认正负极</text>
+    <text x="16" y="48" fill="#78350f" font-size="11.5">翻看咪头背面绿色小焊盘：</text>
+    <text x="16" y="68" fill="#b45309" font-size="12" font-weight="700">• 有铜箔连到外圈铝壳的那一脚 = 负极 (−) 接地</text>
+    <text x="16" y="88" fill="#15803d" font-size="12" font-weight="700">• 孤立在中间的那一脚 = 正极 (+) 接 R_mic</text>
+    <text x="16" y="108" fill="#64748b" font-size="11">（拆焊时烙铁接触别超 2 秒，防高温烫坏内部 FET）</text>
+  </g>
+</svg>"""
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="生成 16 MHz AM 无线通话系统架构图与收发原理图")
     parser.add_argument("--chrome", default=None, help="自定义 Chrome/Chromium 可执行文件路径")
@@ -1042,6 +1337,7 @@ def main() -> None:
         ("wireless_system_overview", build_system_overview_svg(), 1360, 780, "#ffffff"),
         ("schematic_am_transmitter", build_am_transmitter_svg(), 1480, 820, "#ffffff"),
         ("schematic_am_receiver", build_am_receiver_svg(), 1540, 820, "#ffffff"),
+        ("schematic_am_receiver_usb_speaker", build_am_receiver_usb_speaker_svg(), 1500, 800, "#ffffff"),
     ]
 
     for name, svg_content, width, height, bg in jobs:

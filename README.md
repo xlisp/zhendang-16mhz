@@ -199,12 +199,14 @@
 
 ![16 MHz AM 发射端完整原理图](./schematic_am_transmitter.png)
 
-### 9.3 接收端（RX）原理图：Cascode 防自激高放 + 微偏置检波 + LM386 喇叭
+### 9.3 接收端（RX）原理图：提供「标准 LM386 喇叭版」与「零芯片直推 USB 音箱版」
 - **不自激的高增益前级**：采用两颗 `MMBT3904` 组成 **Cascode（共射-共基）高放（`Q6+Q7`）**，消除米勒反馈电容，提供 **`~35 dB` 稳定高频增益**；
-- **微偏置消除检波死区**：给检波管 `D1`（`1N60` / `BAT54` / `1N5819`，应急也可用 `1N4148`）注入 `20 µA` 预偏置，微弱来波也能线性剥离 16 MHz 载波、还原 `300~3400 Hz` 清晰人声；
-- **直推喇叭 / 速测技巧**：后接 `LM386 (200×)` 驱动 `8 Ω` 小喇叭（若暂无 `LM386`，可直接把 `Ca1 (1 µF)` 接入电脑有源音箱 AUX 口立刻出声）。
+- **微偏置消除检波死区**：给检波管 `D1`（二极管套包优先挑 `1N5819` 肖特基或 `1N4148` 开关管，禁用 `1N4007`）注入 `20 µA` 预偏置，微弱来波也能线性还原 `300~3400 Hz` 清晰人声；
+- **为你定制的零芯片 USB 音箱直推版（免买 LM386 / 电位器 / 喇叭 / 微调电容，现有套包直接开焊！）**：用 1 颗 `Q8 (MMBT3904)` 做 `11×` 音频推级直接最大声输出至 USB 有源音箱 3.5mm AUX 线，槽路改用 `33 pF + 22 pF` 固定电容配合手绕线圈拉伸调谐！
 
-![16 MHz AM 接收端完整原理图](./schematic_am_receiver.png)
+![接收端极简版：全 MMBT3904 直推 USB 有源音箱](./schematic_am_receiver_usb_speaker.png)
+
+> 如后续想脱离 USB 音箱独立驱动 `8 Ω` 小喇叭，可参考标准 LM386 功放版原理图：[schematic_am_receiver.png](./schematic_am_receiver.png)。
 
 > **合规提醒**：16 MHz 位于短波频段，本设计为 `< 1 mW` 辐射功率的超微功率室内教学实验电路，请务必保持 `5V` 供电与室内 `≤ 1 m` 短天线，切勿外接大功率功放或室外天线。
 
@@ -259,7 +261,8 @@ python3 scripts/generate_wireless_diagrams.py --svg
 ├── perfboard_layout.png                               # 50×70mm 万能板正反面实物焊接图（仅供参考）
 ├── wireless_system_overview.png                       # 16 MHz 无线语音通话系统总架构与单工→全双工演进图
 ├── schematic_am_transmitter.png                       # 发射端（TX）原理图：直连方案二 OUT + AM 串联调幅 + 天线
-├── schematic_am_receiver.png                          # 接收端（RX）原理图：Cascode 高放 + 微偏置检波 + LM386
+├── schematic_am_receiver_usb_speaker.png              # 接收端极简版（零芯片）：全 MMBT3904×3 直推 USB 音箱 AUX
+├── schematic_am_receiver.png                          # 接收端标准版：Cascode 高放 + 微偏置检波 + LM386 喇叭
 ├── 一定要对着这个来焊接--不要用它画的板子来焊接11.png    # 按原理图逐项打勾核对焊接记录
 ├── 终于成功了--第一个晶体震荡电路.png                   # 方案一 3.7V 实测波形（15.9985 MHz）
 ├── 加了放大的晶体震荡电路-方案2.png                     # 方案二 3.7V 10× 探头实测波形（15.9985 MHz）
