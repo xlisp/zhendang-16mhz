@@ -194,6 +194,7 @@
 | **[vacuum_tube_era.md](./docs/vacuum_tube_era.md)** | 电子管时代全景史：从爱迪生效应、三极管/五极管演进到 ENIAC，详解共阴极自偏压放大、输出变压器、阿姆斯特朗/皮尔斯电子管振荡器与磁控管/行波管 |
 | **[logic_analyzer_guide.md](./docs/logic_analyzer_guide.md)** | 逻辑分析仪全指南：为什么被发明出来（1973 历史背景）、与示波器的底层本质区别、采样率/阈值/触发核心概念、5 步实战上手教程与避坑选购指南 |
 | **[history_of_oscillators.md](./docs/history_of_oscillators.md)** | 振荡电路的发现史：从单摆共振、1842 莱顿瓶磁针意外、1853 开尔文 LC 方程、1887 赫兹电磁波，到“唱歌电弧”、1913 电子管反馈与 1923 皮尔斯晶振百年演变 |
+| **[oscillator_as_heart_of_computing.md](./docs/oscillator_as_heart_of_computing.md)** | 振荡器是电子产品和计算机的“心脏”吗？深度拆解没方波时组合逻辑、记忆保持、`x=x+1` 状态更新、程序执行与时间计量的区别，以及无时钟异步 CPU 与时钟门控“时间冻结” |
 
 ### 9.2 可复现脚本（`scripts/`）
 ```bash
@@ -230,7 +231,8 @@ python3 scripts/generate_diagrams.py --svg
 │   ├── satellite_comm_c_ku_band.md                    # C/Ku 波段卫星锅微波振荡（DRO/PLL）与 7 层数字解码全解析
 │   ├── vacuum_tube_era.md                             # 电子管时代全景史：放大电路、振荡电路与微波电子管
 │   ├── logic_analyzer_guide.md                        # 逻辑分析仪原理、发明背景、实战教程与示波器对比
-│   └── history_of_oscillators.md                      # 振荡电路发现史：从机械共振、赫兹火花到电子管与晶振
+│   ├── history_of_oscillators.md                      # 振荡电路发现史：从机械共振、赫兹火花到电子管与晶振
+│   └── oscillator_as_heart_of_computing.md            # 振荡器是计算机的“心脏”吗？方波时钟与计算、记忆、时间的底层关系
 └── scripts/
     ├── generate_diagrams.py                           # 原理图与标注图生成脚本
     └── analyze_oscillator.py                          # 静态偏置/增益/相位/负阻数值验证脚本
