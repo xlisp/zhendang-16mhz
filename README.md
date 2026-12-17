@@ -189,6 +189,7 @@
 | **[wireless_mouse_architecture.md](./docs/wireless_mouse_architecture.md)** | 拆解你的 2.4G 无线鼠标（对照 `shubiao.png` 解码 `BK2452`、光学传感器、PCB 天线及 `16 MHz` 晶振的四大核心作用） |
 | **[analog_counter_design.md](./docs/analog_counter_design.md)** | 纯模拟电路如何实现计数器（二极管泵、运放密勒积分阶梯波、满量程清零进位、磁芯计数与 5 道物理极限） |
 | **[analog_to_digital_turning_point.md](./docs/analog_to_digital_turning_point.md)** | 从模拟电路过渡到数字电路的真正转折点（信号再生、双稳态正反馈记忆、香农布尔抽象、同步时钟与 CMOS 革命，附 MMBT3904 动手实验路线） |
+| **[clock_and_cpu_frequency.md](./docs/clock_and_cpu_frequency.md)** | 从日晷到 5 GHz：时钟概念演化史、电脑主频如何从主板晶振倍频实现、多时钟域与跨时钟域（CDC）机制，以及为何主频卡在 5~6 GHz |
 
 ### 9.2 可复现脚本（`scripts/`）
 ```bash
@@ -220,7 +221,8 @@ python3 scripts/generate_diagrams.py --svg
 │   ├── oscillator_applications.md                     # 振荡电路在现代电子产品中的应用全景
 │   ├── wireless_mouse_architecture.md                 # 2.4G 无线鼠标整机原理与 16MHz 晶振深度解析
 │   ├── analog_counter_design.md                       # 纯模拟计数器设计原理与物理极限
-│   └── analog_to_digital_turning_point.md             # 从模拟电路过渡到数字电路的真正转折点
+│   ├── analog_to_digital_turning_point.md             # 从模拟电路过渡到数字电路的真正转折点
+│   └── clock_and_cpu_frequency.md                     # 时钟演化史、电脑主频实现原理与多时钟域世界
 └── scripts/
     ├── generate_diagrams.py                           # 原理图与标注图生成脚本
     └── analyze_oscillator.py                          # 静态偏置/增益/相位/负阻数值验证脚本
