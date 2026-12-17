@@ -190,6 +190,7 @@
 | **[analog_counter_design.md](./docs/analog_counter_design.md)** | 纯模拟电路如何实现计数器（二极管泵、运放密勒积分阶梯波、满量程清零进位、磁芯计数与 5 道物理极限） |
 | **[analog_to_digital_turning_point.md](./docs/analog_to_digital_turning_point.md)** | 从模拟电路过渡到数字电路的真正转折点（信号再生、双稳态正反馈记忆、香农布尔抽象、同步时钟与 CMOS 革命，附 MMBT3904 动手实验路线） |
 | **[clock_and_cpu_frequency.md](./docs/clock_and_cpu_frequency.md)** | 从日晷到 5 GHz：时钟概念演化史、电脑主频如何从主板晶振倍频实现、多时钟域与跨时钟域（CDC）机制，以及为何主频卡在 5~6 GHz |
+| **[satellite_comm_c_ku_band.md](./docs/satellite_comm_c_ku_band.md)** | 卫星通信全解析：C / Ku 波段“卫星锅”特性、LNB 高频头超外差下变频、DRO 瓷柱 vs 微波 PLL 振荡原理，以及从 I/Q 数字化、APSK、LDPC 纠错到 4K 画面的 7 层完整解码链 |
 
 ### 9.2 可复现脚本（`scripts/`）
 ```bash
@@ -222,7 +223,8 @@ python3 scripts/generate_diagrams.py --svg
 │   ├── wireless_mouse_architecture.md                 # 2.4G 无线鼠标整机原理与 16MHz 晶振深度解析
 │   ├── analog_counter_design.md                       # 纯模拟计数器设计原理与物理极限
 │   ├── analog_to_digital_turning_point.md             # 从模拟电路过渡到数字电路的真正转折点
-│   └── clock_and_cpu_frequency.md                     # 时钟演化史、电脑主频实现原理与多时钟域世界
+│   ├── clock_and_cpu_frequency.md                     # 时钟演化史、电脑主频实现原理与多时钟域世界
+│   └── satellite_comm_c_ku_band.md                    # C/Ku 波段卫星锅微波振荡（DRO/PLL）与 7 层数字解码全解析
 └── scripts/
     ├── generate_diagrams.py                           # 原理图与标注图生成脚本
     └── analyze_oscillator.py                          # 静态偏置/增益/相位/负阻数值验证脚本
