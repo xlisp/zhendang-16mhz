@@ -192,6 +192,7 @@
 | **[clock_and_cpu_frequency.md](./docs/clock_and_cpu_frequency.md)** | 从日晷到 5 GHz：时钟概念演化史、电脑主频如何从主板晶振倍频实现、多时钟域与跨时钟域（CDC）机制，以及为何主频卡在 5~6 GHz |
 | **[satellite_comm_c_ku_band.md](./docs/satellite_comm_c_ku_band.md)** | 卫星通信全解析：C / Ku 波段“卫星锅”特性、LNB 高频头超外差下变频、DRO 瓷柱 vs 微波 PLL 振荡原理，以及从 I/Q 数字化、APSK、LDPC 纠错到 4K 画面的 7 层完整解码链 |
 | **[vacuum_tube_era.md](./docs/vacuum_tube_era.md)** | 电子管时代全景史：从爱迪生效应、三极管/五极管演进到 ENIAC，详解共阴极自偏压放大、输出变压器、阿姆斯特朗/皮尔斯电子管振荡器与磁控管/行波管 |
+| **[logic_analyzer_guide.md](./docs/logic_analyzer_guide.md)** | 逻辑分析仪全指南：为什么被发明出来（1973 历史背景）、与示波器的底层本质区别、采样率/阈值/触发核心概念、5 步实战上手教程与避坑选购指南 |
 
 ### 9.2 可复现脚本（`scripts/`）
 ```bash
@@ -226,7 +227,8 @@ python3 scripts/generate_diagrams.py --svg
 │   ├── analog_to_digital_turning_point.md             # 从模拟电路过渡到数字电路的真正转折点
 │   ├── clock_and_cpu_frequency.md                     # 时钟演化史、电脑主频实现原理与多时钟域世界
 │   ├── satellite_comm_c_ku_band.md                    # C/Ku 波段卫星锅微波振荡（DRO/PLL）与 7 层数字解码全解析
-│   └── vacuum_tube_era.md                             # 电子管时代全景史：放大电路、振荡电路与微波电子管
+│   ├── vacuum_tube_era.md                             # 电子管时代全景史：放大电路、振荡电路与微波电子管
+│   └── logic_analyzer_guide.md                        # 逻辑分析仪原理、发明背景、实战教程与示波器对比
 └── scripts/
     ├── generate_diagrams.py                           # 原理图与标注图生成脚本
     └── analyze_oscillator.py                          # 静态偏置/增益/相位/负阻数值验证脚本
