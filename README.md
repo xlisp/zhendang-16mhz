@@ -14,7 +14,7 @@
 - [6. 焊接、布线与调试排障指南](#6-焊接布线与调试排障指南)
 - [7. 实板焊接与示波器实测记录（3.7V 供电验证）](#7-实板焊接与示波器实测记录37v-供电验证)
 - [8. 进阶：如何输出 5V 方波？](#8-进阶如何输出-5v-方波)
-- [9. 详细理论计算与脚本工具](#9-详细理论计算与脚本工具)
+- [9. 详细理论计算、深度专题文档与脚本工具](#9-详细理论计算深度专题文档与脚本工具)
 
 ---
 
@@ -179,16 +179,16 @@
 
 ---
 
-## 9. 详细理论计算与脚本工具
+## 9. 详细理论计算、深度专题文档与脚本工具
 
-### 9.1 理论推导与完整计算文档
-查看 **[docs/circuit_design_and_calculations.md](./docs/circuit_design_and_calculations.md)**，包含从零开始的完整推导：
-- 为什么电阻配置为 `Rc = 2.2 kΩ`、`Rb = 220 kΩ`、`Re2 = 2.2 kΩ`（静态 Q 点推导与反例对比）
-- MMBT3904 低频与 16 MHz 高频放大倍数 $A_v$ 逐步计算
-- 正反馈相位条件判断（$157.0^\circ + 203.0^\circ = 360.0^\circ$）
-- 巴克豪森环路增益法（$|T| = 17.54 > 1$）与负阻法（$|R_{neg}| = 822\,\Omega \approx 16.4 \times R_m$）双重起振验证
-- 为什么板载 `0.1 µF` 电容绝对不能当起振电容的数学反证、晶振激励功率校核及带载对比
-- **3.7 V 实测工况推导与 `1×` / `10×` 示波器探头 16 MHz 高频衰减定量分析**
+### 9.1 `docs/` 系列深度文档
+| 文档 | 核心主题 |
+| :--- | :--- |
+| **[circuit_design_and_calculations.md](./docs/circuit_design_and_calculations.md)** | 本 16 MHz 振荡器完整电路推导（Q 点、16 MHz 增益、$360^\circ$ 正反馈、巴克豪森/负阻双判据、`0.1 µF` 反证、3.7 V 实测与 `1×` 探头高频衰减定量分析） |
+| **[oscillator_applications.md](./docs/oscillator_applications.md)** | 振荡电路在电子产品中的应用全景（时钟、射频载波、开关电源、传感、精度阶梯与「低频晶振 + PLL」协同架构） |
+| **[wireless_mouse_architecture.md](./docs/wireless_mouse_architecture.md)** | 拆解你的 2.4G 无线鼠标（对照 `shubiao.png` 解码 `BK2452`、光学传感器、PCB 天线及 `16 MHz` 晶振的四大核心作用） |
+| **[analog_counter_design.md](./docs/analog_counter_design.md)** | 纯模拟电路如何实现计数器（二极管泵、运放密勒积分阶梯波、满量程清零进位、磁芯计数与 5 道物理极限） |
+| **[analog_to_digital_turning_point.md](./docs/analog_to_digital_turning_point.md)** | 从模拟电路过渡到数字电路的真正转折点（信号再生、双稳态正反馈记忆、香农布尔抽象、同步时钟与 CMOS 革命，附 MMBT3904 动手实验路线） |
 
 ### 9.2 可复现脚本（`scripts/`）
 ```bash
@@ -216,7 +216,11 @@ python3 scripts/generate_diagrams.py --svg
 ├── 加了放大的晶体震荡电路-方案2.png                     # 方案二 3.7V 10× 探头实测波形（15.9985 MHz）
 ├── 1x-方案2测试.png                                    # 方案二 3.7V 1× 探头重载验证波形（15.9985 MHz）
 ├── docs/
-│   └── circuit_design_and_calculations.md             # 完整电路分析、放大倍数、起振计算与实测对照
+│   ├── circuit_design_and_calculations.md             # 完整电路分析、放大倍数、起振计算与实测对照
+│   ├── oscillator_applications.md                     # 振荡电路在现代电子产品中的应用全景
+│   ├── wireless_mouse_architecture.md                 # 2.4G 无线鼠标整机原理与 16MHz 晶振深度解析
+│   ├── analog_counter_design.md                       # 纯模拟计数器设计原理与物理极限
+│   └── analog_to_digital_turning_point.md             # 从模拟电路过渡到数字电路的真正转折点
 └── scripts/
     ├── generate_diagrams.py                           # 原理图与标注图生成脚本
     └── analyze_oscillator.py                          # 静态偏置/增益/相位/负阻数值验证脚本
