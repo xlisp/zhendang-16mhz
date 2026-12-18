@@ -376,10 +376,10 @@ def build_salvage_overview_svg() -> str:
   <text x="312" y="215" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">! 是4MHz非40k</text>
 
   <!-- 背面芯片投影：主控 MCU + MAX232 + LM324 -->
-  <rect x="258" y="232" width="108" height="32" rx="4" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+  <rect x="246" y="232" width="132" height="32" rx="4" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
   <text x="312" y="252" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="700">MCU / MAX232 ✕ 烧毁</text>
 
-  <rect x="258" y="274" width="108" height="32" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <rect x="246" y="274" width="132" height="32" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
   <text x="312" y="294" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="700">LM324 (存活但太慢)</text>
 
   <!-- 底部 4 Pin 排针 -->
@@ -443,9 +443,9 @@ def build_salvage_overview_svg() -> str:
   <rect x="754" y="428" width="32" height="28" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
   <!-- 紧固螺丝刀夹 + 笔刀片 -->
   <polygon points="786,435 838,442 786,449" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.2"/>
-  <text x="678" y="497" text-anchor="middle" fill="#475569" font-size="11">钢背块</text>
-  <text x="704" y="497" text-anchor="middle" fill="#a16207" font-size="11" font-weight="700">双压电环</text>
-  <text x="760" y="497" text-anchor="middle" fill="#334155" font-size="11">铝变幅杆</text>
+  <text x="670" y="498" text-anchor="middle" fill="#475569" font-size="11">钢背块</text>
+  <text x="714" y="498" text-anchor="middle" fill="#a16207" font-size="11" font-weight="700">双压电环</text>
+  <text x="768" y="498" text-anchor="middle" fill="#334155" font-size="11">铝变幅杆</text>
   <text x="816" y="424" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">30°美工刀</text>
 
   <g font-size="12.5" fill="#334155">
@@ -576,27 +576,7 @@ def build_plan1_schematic_svg() -> str:
         '<text x="212" y="173" fill="#0f172a" font-size="12.5" font-weight="800">R1</text>',
         '<text x="212" y="189" fill="#475569" font-size="11.5">1kΩ</text>',
 
-        # Pin 7 节点 (y=215 -> 255)
-        svg_line(190, 215, 190, 232),
-        svg_dot(190, 225),
-        svg_line(190, 225, IC_X, 260 if False else 225),  # 走直线到 Pin 7
-    ]
-
-    # 修正 NE555 引脚连接坐标，让走线完全横平竖直
-    # Pin 7 (DISCH): left side y=250
-    # Pin 6 (THRES): left side y=335
-    # Pin 2 (TRIG):  left side y=405
-    # Pin 8 (VCC):   top x=365
-    # Pin 4 (RESET): top x=445
-    # Pin 1 (GND):   bottom x=365
-    # Pin 5 (CTRL):  bottom x=445
-    # Pin 3 (OUT):   right side y=330
-    parts.pop()  # remove draft line
-    parts.pop()  # remove draft dot
-    parts.pop()  # remove draft line
-
-    parts.extend([
-        # R1 下端 y=215 -> y=232 接 Pin 7 (y=250)
+        # R1 下端 y=215 -> y=235 接 Pin 7 (y=255)
         svg_line(190, 215, 190, 235),
         svg_dot(190, 235),
         svg_line(190, 235, 255, 235),

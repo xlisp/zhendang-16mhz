@@ -1,0 +1,227 @@
+<svg width="1280" height="800" viewBox="0 0 1280 800" xmlns="http://www.w3.org/2000/svg">
+<rect width="1280" height="800" fill="#ffffff"/>
+<rect x="24" y="18" width="1232" height="68" rx="12" fill="#0f172a"/>
+<text x="48" y="48" fill="#ffffff" font-size="21.5" font-weight="800">方案二：实用级 40kHz 50W 超声波美工刀驱动原理图（SG3525 + 双 MOS 推挽升压）</text>
+<text x="48" y="72" fill="#94a3b8" font-size="13.5">12V/5A 输入 → EE28 高频变压器升压至 ~250 Vrms → 驱动 40kHz 50W 朗之万清洗振子（真正可切 PLA/ABS/亚克力）</text>
+<rect x="40" y="102" width="430" height="475" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="56" y="122" fill="#2563eb" font-size="13" font-weight="800">① SG3525 互补 PWM 发生级（28~45kHz 带死区）</text>
+<rect x="490" y="102" width="320" height="475" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 4"/>
+<text x="506" y="122" fill="#7c3aed" font-size="13" font-weight="800">② 12V 大电流推挽功率级</text>
+<rect x="822" y="102" width="434" height="475" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.6" stroke-dasharray="6 4"/>
+<text x="838" y="122" fill="#dc2626" font-size="13" font-weight="800">③ 高压高频次级（⚡200~350 Vrms 注意隔离防触电）</text>
+<line x1="86" y1="140" x2="86" y2="126" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="70" y1="126" x2="102" y2="126" stroke="#dc2626" stroke-width="3.0" stroke-linecap="round"/>
+<text x="86" y="118" text-anchor="middle" fill="#dc2626" font-size="15" font-weight="700">+12V (≥5A)</text>
+<line x1="86" y1="140" x2="780" y2="140" stroke="#dc2626" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="86" y1="535" x2="665" y2="535" stroke="#1e293b" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="86" y1="535" x2="86" y2="549" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="71" y1="549" x2="101" y2="549" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="76" y1="555" x2="96" y2="555" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="81.5" y1="561" x2="90.5" y2="561" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+<text x="86" y="576" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="600">GND</text>
+<line x1="637" y1="535" x2="637" y2="549" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="622" y1="549" x2="652" y2="549" stroke="#0f172a" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="627" y1="555" x2="647" y2="555" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="632.5" y1="561" x2="641.5" y2="561" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+<text x="637" y="576" text-anchor="middle" fill="#64748b" font-size="11.5" font-weight="600">GND</text>
+<circle cx="86" cy="140" r="4.2" fill="#dc2626"/>
+<line x1="86" y1="140" x2="86" y2="332.5" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="72" y1="332.5" x2="100" y2="332.5" stroke="#0f172a" stroke-width="3.0" stroke-linecap="round"/>
+<path d="M 72 344.5 Q 86 338.5 100 344.5" fill="none" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="86" y1="342.5" x2="86" y2="535" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<text x="68" y="329.5" text-anchor="middle" fill="#dc2626" font-size="13" font-weight="800">+</text>
+<circle cx="86" cy="535" r="4.2" fill="#1e293b"/>
+<text x="54" y="330" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">C_in</text>
+<text x="54" y="346" text-anchor="middle" fill="#475569" font-size="11">1000µF</text>
+<text x="54" y="362" text-anchor="middle" fill="#64748b" font-size="10.5">25V</text>
+<rect x="195" y="195" width="235" height="285" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.8"/>
+<rect x="195" y="195" width="235" height="34" rx="6" fill="#eff6ff" stroke="#0f172a" stroke-width="1.5"/>
+<text x="312" y="217" text-anchor="middle" fill="#1d4ed8" font-size="15.5" font-weight="800">IC1: SG3525A</text>
+<line x1="270" y1="140" x2="270" y2="195" stroke="#dc2626" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="270" cy="140" r="4.2" fill="#dc2626"/>
+<text x="270" y="187" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="800">13, 15</text>
+<text x="270" y="246" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">Vc / Vin</text>
+<line x1="270" y1="480" x2="270" y2="535" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="270" cy="535" r="4.2" fill="#1e293b"/>
+<text x="270" y="497" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">12, 10</text>
+<text x="270" y="470" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">GND / SD</text>
+<line x1="355" y1="480" x2="355" y2="502.5" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="341" y1="502.5" x2="369" y2="502.5" stroke="#0f172a" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="341" y1="512.5" x2="369" y2="512.5" stroke="#0f172a" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="355" y1="512.5" x2="355" y2="535" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="355" cy="535" r="4.2" fill="#1e293b"/>
+<text x="355" y="497" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">8</text>
+<text x="355" y="470" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">SS</text>
+<text x="392" y="512" fill="#475569" font-size="11">C_ss 4.7µF</text>
+<line x1="145" y1="280" x2="195" y2="280" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<text x="188" y="274" text-anchor="end" fill="#0f172a" font-size="11" font-weight="800">6</text>
+<text x="203" y="284" fill="#475569" font-size="11" font-weight="700">RT</text>
+<line x1="145" y1="280" x2="145" y2="310.5" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<polyline points="145.0,310.5 137.0,314.5 153.0,321.5 137.0,328.5 153.0,336.5 137.0,343.5 153.0,350.5 145.0,354.5" fill="none" stroke="#d97706" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="145" y1="354.5" x2="145" y2="385" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="145" y1="385" x2="145" y2="535" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="145" cy="535" r="4.2" fill="#1e293b"/>
+<text x="130" y="325" text-anchor="end" fill="#b45309" font-size="11.5" font-weight="800">RT</text>
+<text x="130" y="340" text-anchor="end" fill="#b45309" font-size="10.5">8.2k+10k</text>
+<text x="130" y="354" text-anchor="end" fill="#64748b" font-size="10">(调频)</text>
+<line x1="170" y1="360" x2="195" y2="360" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<text x="188" y="354" text-anchor="end" fill="#0f172a" font-size="11" font-weight="800">5</text>
+<text x="203" y="364" fill="#475569" font-size="11" font-weight="700">CT</text>
+<line x1="170" y1="415" x2="170" y2="470.0" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="156" y1="470.0" x2="184" y2="470.0" stroke="#2563eb" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="156" y1="480.0" x2="184" y2="480.0" stroke="#2563eb" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="170" y1="480.0" x2="170" y2="535" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="170" y1="360" x2="170" y2="415" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="170" cy="535" r="4.2" fill="#1e293b"/>
+<text x="160" y="476" text-anchor="end" fill="#2563eb" font-size="11" font-weight="800">CT 2.2nF</text>
+<line x1="170" y1="395" x2="195" y2="395" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="170" cy="395" r="4.2" fill="#1e293b"/>
+<text x="188" y="409" text-anchor="end" fill="#0f172a" font-size="11" font-weight="800">7</text>
+<text x="203" y="400" fill="#475569" font-size="10.5" font-weight="700">RD(100Ω)</text>
+<text x="312" y="320" text-anchor="middle" fill="#64748b" font-size="11.5">f ≈ 1 / [C_T · (0.7·R_T + 3·R_D)]</text>
+<text x="312" y="340" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="700">OUT A / OUT B 180° 互补</text>
+<text x="312" y="360" text-anchor="middle" fill="#15803d" font-size="11">内置死区防 MOS 直通炸管</text>
+<text x="312" y="428" text-anchor="middle" fill="#64748b" font-size="10.5">Pin 9(COMP) 与 Pin 1,2 接成最大占空比</text>
+<text x="422" y="262" text-anchor="end" fill="#7c3aed" font-size="11.5" font-weight="800">OUT A</text>
+<text x="438" y="252" fill="#7c3aed" font-size="11" font-weight="800">11</text>
+<line x1="430" y1="258" x2="486.5" y2="258" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<polyline points="486.5,258.0 490.5,250.0 497.5,266.0 504.5,250.0 512.5,266.0 519.5,250.0 526.5,266.0 530.5,258.0" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="530.5" y1="258" x2="587" y2="258" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<text x="512" y="242" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">Rg1 10Ω</text>
+<circle cx="565" cy="258" r="4.2" fill="#1e293b"/>
+<line x1="565" y1="258" x2="565" y2="267.0" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<polyline points="565.0,267.0 557.0,271.0 573.0,278.0 557.0,285.0 573.0,293.0 557.0,300.0 573.0,307.0 565.0,311.0" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="565" y1="311.0" x2="565" y2="320" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="565" y1="320" x2="565" y2="535" stroke="#1e293b" stroke-width="1.8" stroke-linecap="round" stroke-dasharray="3 3"/>
+<text x="553" y="302" text-anchor="end" fill="#64748b" font-size="10.5">10k</text>
+<text x="422" y="432" text-anchor="end" fill="#7c3aed" font-size="11.5" font-weight="800">OUT B</text>
+<text x="438" y="422" fill="#7c3aed" font-size="11" font-weight="800">14</text>
+<line x1="430" y1="428" x2="486.5" y2="428" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<polyline points="486.5,428.0 490.5,420.0 497.5,436.0 504.5,420.0 512.5,436.0 519.5,420.0 526.5,436.0 530.5,428.0" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="530.5" y1="428" x2="587" y2="428" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<text x="512" y="412" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">Rg2 10Ω</text>
+<circle cx="565" cy="428" r="4.2" fill="#1e293b"/>
+<line x1="565" y1="428" x2="565" y2="438.0" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<polyline points="565.0,438.0 557.0,442.0 573.0,449.0 557.0,456.0 573.0,464.0 557.0,471.0 573.0,478.0 565.0,482.0" fill="none" stroke="#0f172a" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="565" y1="482.0" x2="565" y2="492" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="565" y1="492" x2="565" y2="535" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="565" cy="535" r="4.2" fill="#1e293b"/>
+<text x="553" y="472" text-anchor="end" fill="#64748b" font-size="10.5">10k</text>
+<circle cx="625" cy="250" r="27" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+<line x1="587" y1="258" x2="613" y2="258" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="613" y1="235" x2="613" y2="265" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="620" y1="234" x2="620" y2="243" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="620" y1="246" x2="620" y2="254" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="620" y1="257" x2="620" y2="266" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="620" y1="238" x2="637" y2="238" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="637" y1="238" x2="637" y2="216" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="620" y1="250" x2="637" y2="250" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="620" y1="262" x2="637" y2="262" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="637" y1="250" x2="637" y2="284" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="621,250 630,245.5 630,254.5" fill="#0f172a"/>
+<text x="591" y="248" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">G</text>
+<text x="647" y="228" fill="#64748b" font-size="11" font-weight="700">D</text>
+<text x="647" y="280" fill="#64748b" font-size="11" font-weight="700">S</text>
+<text x="660" y="242" fill="#0f172a" font-size="13" font-weight="800">Q1</text>
+<text x="660" y="258" fill="#475569" font-size="11.5">IRFZ44N</text>
+<circle cx="625" cy="420" r="27" fill="#ffffff" stroke="#0f172a" stroke-width="2.4"/>
+<line x1="587" y1="428" x2="613" y2="428" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="613" y1="405" x2="613" y2="435" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="620" y1="404" x2="620" y2="413" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="620" y1="416" x2="620" y2="424" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="620" y1="427" x2="620" y2="436" stroke="#0f172a" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="620" y1="408" x2="637" y2="408" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="637" y1="408" x2="637" y2="386" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="620" y1="420" x2="637" y2="420" stroke="#0f172a" stroke-width="2.2" stroke-linecap="round"/>
+<line x1="620" y1="432" x2="637" y2="432" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="637" y1="420" x2="637" y2="454" stroke="#0f172a" stroke-width="2.4" stroke-linecap="round"/>
+<polygon points="621,420 630,415.5 630,424.5" fill="#0f172a"/>
+<text x="591" y="418" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">G</text>
+<text x="647" y="398" fill="#64748b" font-size="11" font-weight="700">D</text>
+<text x="647" y="450" fill="#64748b" font-size="11" font-weight="700">S</text>
+<text x="660" y="412" fill="#0f172a" font-size="13" font-weight="800">Q2</text>
+<text x="660" y="428" fill="#475569" font-size="11.5">IRFZ44N</text>
+<line x1="637" y1="284" x2="637" y2="335" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="637" y1="335" x2="668" y2="335" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="668" y1="335" x2="668" y2="535" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="668" cy="535" r="4.2" fill="#1e293b"/>
+<line x1="637" y1="454" x2="637" y2="535" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="637" cy="535" r="4.2" fill="#1e293b"/>
+<line x1="637" y1="216" x2="780" y2="216" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 780 216.0 A 9.0 9.0 0 0 1 780 234.0 A 9.0 9.0 0 0 1 780 252.0 A 9.0 9.0 0 0 1 780 270.0 A 9.0 9.0 0 0 1 780 288.0" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="780" y1="288" x2="780" y2="312" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<circle cx="780" cy="300" r="4.8" fill="#dc2626"/>
+<line x1="780" y1="300" x2="735" y2="300" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="735" y1="300" x2="735" y2="140" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round"/>
+<circle cx="735" cy="140" r="4.2" fill="#dc2626"/>
+<text x="728" y="294" text-anchor="end" fill="#dc2626" font-size="11.5" font-weight="800">中心抽头+12V</text>
+<path d="M 780 312.0 A 9.0 9.0 0 0 1 780 330.0 A 9.0 9.0 0 0 1 780 348.0 A 9.0 9.0 0 0 1 780 366.0 A 9.0 9.0 0 0 1 780 384.0" fill="none" stroke="#2563eb" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="637" y1="386" x2="780" y2="386" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="806" y1="206" x2="806" y2="405" stroke="#0f172a" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="814" y1="206" x2="814" y2="405" stroke="#0f172a" stroke-width="3.0" stroke-linecap="round"/>
+<text x="810" y="192" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">T1 (EE28)</text>
+<text x="765" y="424" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="700">初级 5T+5T</text>
+<path d="M 838 216.0 A 9.5 9.5 0 0 0 838 235.0 A 9.5 9.5 0 0 0 838 254.0 A 9.5 9.5 0 0 0 838 273.0 A 9.5 9.5 0 0 0 838 292.0 A 9.5 9.5 0 0 0 838 311.0 A 9.5 9.5 0 0 0 838 330.0 A 9.5 9.5 0 0 0 838 349.0 A 9.5 9.5 0 0 0 838 368.0 A 9.5 9.5 0 0 0 838 387.0" fill="none" stroke="#dc2626" stroke-width="2.8" stroke-linecap="round"/>
+<text x="866" y="424" fill="#dc2626" font-size="11.5" font-weight="700">次级 90~110T</text>
+<line x1="838" y1="216" x2="910" y2="216" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="910" y1="216" x2="945.0" y2="216" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 945.0 216 A 7.5 7.5 0 0 1 960.0 216 A 7.5 7.5 0 0 1 975.0 216 A 7.5 7.5 0 0 1 990.0 216 A 7.5 7.5 0 0 1 1005.0 216 A 7.5 7.5 0 0 1 1020.0 216" fill="none" stroke="#16a34a" stroke-width="2.8" stroke-linecap="round"/>
+<line x1="947.0" y1="204" x2="1018.0" y2="204" stroke="#16a34a" stroke-width="1.8" stroke-linecap="round"/>
+<line x1="1020.0" y1="216" x2="1055" y2="216" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<text x="982" y="186" text-anchor="middle" fill="#15803d" font-size="13.5" font-weight="800">Lm 1.5~2.2 mH</text>
+<text x="982" y="246" text-anchor="middle" fill="#475569" font-size="11">开气隙磁芯 / 铁粉芯</text>
+<text x="982" y="262" text-anchor="middle" fill="#475569" font-size="11">(线径 ≥ 0.4mm)</text>
+<line x1="1055" y1="216" x2="1115" y2="216" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+<line x1="1115" y1="216" x2="1115" y2="286.5" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<line x1="1097" y1="286.5" x2="1133" y2="286.5" stroke="#0891b2" stroke-width="3.0" stroke-linecap="round"/>
+<rect x="1100" y="292.5" width="30" height="18" rx="2" fill="#ecfeff" stroke="#0891b2" stroke-width="2.6"/>
+<line x1="1097" y1="316.5" x2="1133" y2="316.5" stroke="#0891b2" stroke-width="3.0" stroke-linecap="round"/>
+<line x1="1115" y1="316.5" x2="1115" y2="387" stroke="#1e293b" stroke-width="2.4" stroke-linecap="round"/>
+<path d="M 1140 291.5 L 1140 311.5" stroke="#d97706" stroke-width="2.2" stroke-linecap="round"/>
+<polygon points="1140,286.5 1136,293.5 1144,293.5" fill="#d97706"/>
+<polygon points="1140,316.5 1136,309.5 1144,309.5" fill="#d97706"/>
+<line x1="838" y1="387" x2="1115" y2="387" stroke="#dc2626" stroke-width="2.6" stroke-linecap="round"/>
+<text x="1160" y="274" fill="#0891b2" font-size="14.5" font-weight="800">40kHz 50W</text>
+<text x="1160" y="294" fill="#0891b2" font-size="13.5" font-weight="800">朗之万振子</text>
+<text x="1160" y="314" fill="#334155" font-size="11.5">C₀ ≈ 3.5~5 nF</text>
+<text x="1160" y="332" fill="#dc2626" font-size="11.5" font-weight="700">200~350 Vrms</text>
+<text x="1160" y="350" fill="#15803d" font-size="11.5" font-weight="700">配铝变幅杆+刀夹</text>
+<rect x="842" y="446" width="394" height="114" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="1.8"/>
+<text x="860" y="470" fill="#dc2626" font-size="13.5" font-weight="800">⚡ 高频高压安全规范（务必遵守）</text>
+<g font-size="12" fill="#7f1d1d">
+<text x="860" y="492">1. 次级完全浮地隔离，严禁与 12V 初级 GND 共地。</text>
+<text x="860" y="512">2. 压电振子金属外壳通常连到一极，手柄必须绝缘封装！</text>
+<text x="860" y="532">3. 振子严禁无刀夹/长时间满功率空烧，以防过热炸瓷片。</text>
+<text x="860" y="550">4. 初级 MOSFET 漏极建议加 100V TVS 或 RC 吸收回路。</text>
+</g>
+<rect x="40" y="596" width="386" height="184" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="60" y="622" fill="#0f172a" font-size="14.5" font-weight="800">T1 高频变压器绕制参数</text>
+<g font-size="12.5" fill="#334155">
+<text x="60" y="648">• 磁芯：EE28 / EC28（PC40 铁氧体，无气隙）</text>
+<text x="60" y="672">• 初级：5T + 5T（0.5mm 漆包线 × 3 股并绕）</text>
+<text x="60" y="696">• 次级：90T ~ 110T（0.3mm 漆包线单股）</text>
+<text x="60" y="720">• 变比：约 1 : 20（12V 推挽 → ~240 Vrms）</text>
+<text x="60" y="744">• 绝缘：初/次级间包 3 层马拉胶带（防击穿）</text>
+<text x="60" y="766" fill="#2563eb" font-weight="700">• 偷懒方案：直接网购成品 40kHz 50W 驱动板(¥25)</text>
+</g>
+<rect x="446" y="596" width="396" height="184" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="466" y="622" fill="#0f172a" font-size="14.5" font-weight="800">匹配电感 Lm 调谐参考</text>
+<g font-size="12.5" fill="#334155">
+<text x="466" y="648">• 作用：抵消 50W 振子静电容 C₀，并过滤谐波。</text>
+<text x="466" y="672">• 若实测振子 C₀ = 4.0 nF（40kHz）：</text>
+<text x="480" y="694" font-weight="800" fill="#15803d">L_m = 1 / [(2π×40k)² × 4nF] ≈ 3.96 mH</text>
+<text x="466" y="718">• 实际工程常取偏感性（1.5 ~ 3.5 mH），让电路</text>
+<text x="480" y="738">处于弱感性区，降低 MOS 管开关损耗与发热。</text>
+<text x="466" y="762" fill="#b45309" font-weight="700">• 磁芯必须开 0.5~1mm 气隙，避免大电流饱和！</text>
+</g>
+<rect x="862" y="596" width="394" height="184" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+<text x="882" y="622" fill="#0f172a" font-size="14.5" font-weight="800">成本与进阶建议（DIY 路线图）</text>
+<g font-size="12.5" fill="#334155">
+<text x="882" y="648">• 第一步（零成本）：用方案一跑通 SR04 探头，</text>
+<text x="896" y="668">掌握 40kHz LC 谐振升压与水滴扫频技巧。</text>
+<text x="882" y="692">• 第二步（约 ¥40）：购入 40kHz 50W 清洗振子</text>
+<text x="896" y="712">+ M10 转接刀夹 + SG3525 推挽驱动，即可实用。</text>
+<text x="882" y="736">• 第三步（专业级）：引入电流互感器采样相位，</text>
+<text x="896" y="756">用 CD4046 锁相环（PLL）实现切割负载自动追频。</text>
+</g>
+</svg>

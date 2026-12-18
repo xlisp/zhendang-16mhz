@@ -1,0 +1,176 @@
+<svg width="1240" height="820" viewBox="0 0 1240 820" xmlns="http://www.w3.org/2000/svg">
+  <rect width="1240" height="820" fill="#ffffff"/>
+
+  <!-- 顶部标题栏 -->
+  <rect x="24" y="20" width="1192" height="68" rx="12" fill="#0f172a"/>
+  <text x="48" y="50" fill="#ffffff" font-size="22" font-weight="800">废旧 HC-SR04（误接 12V 烧毁）拆件盘点 &amp; 超声波美工刀物理限制分析</text>
+  <text x="48" y="74" fill="#94a3b8" font-size="13.5">先分清「4MHz 晶振」与「40kHz 压电换能器」，再决定用 SR04 做微震实验（方案一）还是换 50W 振子做实用切割（方案二）</text>
+
+  <!-- 左侧卡片：HC-SR04 正反面元件存活地图 -->
+  <rect x="24" y="106" width="580" height="440" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="46" y="136" fill="#0f172a" font-size="17" font-weight="800">1. HC-SR04 接 12V 后板载元件存活状态</text>
+
+  <!-- 绘制 HC-SR04 PCB 示意图 -->
+  <rect x="64" y="156" width="496" height="220" rx="10" fill="#1d4ed8" stroke="#1e3a8a" stroke-width="2.5"/>
+  <!-- 四个安装孔 -->
+  <circle cx="80" cy="172" r="7" fill="#ffffff" stroke="#fbbf24" stroke-width="2.5"/>
+  <circle cx="544" cy="172" r="7" fill="#ffffff" stroke="#fbbf24" stroke-width="2.5"/>
+  <circle cx="80" cy="360" r="7" fill="#ffffff" stroke="#fbbf24" stroke-width="2.5"/>
+  <circle cx="544" cy="360" r="7" fill="#ffffff" stroke="#fbbf24" stroke-width="2.5"/>
+
+  <!-- 左侧 T 发射头 -->
+  <circle cx="170" cy="264" r="66" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <circle cx="170" cy="264" r="54" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="170" cy="264" r="22" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+  <text x="170" y="259" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="800">T 发射头</text>
+  <text x="170" y="278" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">40kHz 压电片</text>
+  <rect x="122" y="336" width="96" height="24" rx="12" fill="#16a34a"/>
+  <text x="170" y="352" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">✓ 存活 · 优先用</text>
+
+  <!-- 右侧 R 接收头 -->
+  <circle cx="454" cy="264" r="66" fill="#e2e8f0" stroke="#475569" stroke-width="3"/>
+  <circle cx="454" cy="264" r="54" fill="#cbd5e1" stroke="#64748b" stroke-width="1.5" stroke-dasharray="4 3"/>
+  <circle cx="454" cy="264" r="22" fill="#94a3b8" stroke="#475569" stroke-width="1.5"/>
+  <text x="454" y="259" text-anchor="middle" fill="#0f172a" font-size="16" font-weight="800">R 接收头</text>
+  <text x="454" y="278" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="700">40kHz 压电片</text>
+  <rect x="406" y="336" width="96" height="24" rx="12" fill="#16a34a"/>
+  <text x="454" y="352" text-anchor="middle" fill="#ffffff" font-size="12" font-weight="800">✓ 存活 · 备用</text>
+
+  <!-- 中间 4MHz 晶振 -->
+  <rect x="278" y="170" width="68" height="26" rx="13" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+  <text x="312" y="187" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">4.000M</text>
+  <rect x="260" y="200" width="104" height="22" rx="11" fill="#d97706"/>
+  <text x="312" y="215" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">! 是4MHz非40k</text>
+
+  <!-- 背面芯片投影：主控 MCU + MAX232 + LM324 -->
+  <rect x="258" y="232" width="108" height="32" rx="4" fill="#1e293b" stroke="#ef4444" stroke-width="2"/>
+  <text x="312" y="252" text-anchor="middle" fill="#fecaca" font-size="11.5" font-weight="700">MCU / MAX232 ✕ 烧毁</text>
+
+  <rect x="258" y="274" width="108" height="32" rx="4" fill="#1e293b" stroke="#f59e0b" stroke-width="2"/>
+  <text x="312" y="294" text-anchor="middle" fill="#fde68a" font-size="11.5" font-weight="700">LM324 (存活但太慢)</text>
+
+  <!-- 底部 4 Pin 排针 -->
+  <rect x="262" y="346" width="100" height="24" rx="4" fill="#0f172a"/>
+  <text x="312" y="362" text-anchor="middle" fill="#e2e8f0" font-size="11" font-weight="700">VCC Trig Echo GND</text>
+
+  <!-- 拆件总结要点 -->
+  <g font-size="13" fill="#334155">
+    <text x="46" y="406" font-weight="700" fill="#0f172a">拆机复用结论：</text>
+    <text x="46" y="429">• <tspan font-weight="700" fill="#16a34a">直接复用</tspan>：T 发射头（C₀ ≈ 2.2 nF）、贴片电阻（1k/10k）、0.1µF 瓷片电容、S8050(J3Y)</text>
+    <text x="46" y="452">• <tspan font-weight="700" fill="#d97706">为何不用 4MHz 晶振</tspan>：4MHz 需 ÷100 才得 40kHz，且粘刀片后谐振频率会偏移，必须用</text>
+    <text x="58" y="472"><tspan font-weight="700" fill="#2563eb">可调频率振荡器（23~68kHz）</tspan>手动扫频追谐振点，不能用晶振锁死！</text>
+    <text x="46" y="496">• <tspan font-weight="700" fill="#dc2626">为何不用板载 LM324</tspan>：耐压虽达 32V 没烧，但压摆率仅 0.5V/µs，40kHz 下严重失真。</text>
+    <text x="46" y="520">• <tspan font-weight="700" fill="#0f172a">清理建议</tspan>：用热风枪或烙铁完整拆下 T 探头，保留背面两根硬质引脚方便焊到万能板。</text>
+  </g>
+
+  <!-- 右侧卡片：SR04 探头 vs 50W 朗之万换能器结构与能力对比 -->
+  <rect x="624" y="106" width="592" height="440" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="646" y="136" fill="#0f172a" font-size="17" font-weight="800">2. 两种换能器物理能力与机械装配对比</text>
+
+  <!-- 上半：SR04 弯曲振子剖面 -->
+  <rect x="646" y="154" width="548" height="175" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="658" y="164" width="196" height="24" rx="6" fill="#dbeafe"/>
+  <text x="756" y="180" text-anchor="middle" fill="#1d4ed8" font-size="12.5" font-weight="800">方案一：SR04 发射头（实验微震）</text>
+
+  <!-- 剖面图 -->
+  <rect x="676" y="210" width="26" height="80" rx="3" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+  <rect x="702" y="218" width="12" height="64" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
+  <!-- 铝锥体 -->
+  <polygon points="714,240 756,216 756,284 714,260" fill="#cbd5e1" stroke="#475569" stroke-width="2"/>
+  <!-- 硬质 AB 胶 -->
+  <circle cx="758" cy="250" r="8" fill="#f97316" stroke="#c2410c" stroke-width="1.5"/>
+  <!-- 微型笔刀尖 -->
+  <polygon points="764,244 824,250 764,256" fill="#e2e8f0" stroke="#0f172a" stroke-width="2"/>
+  <!-- 标注 -->
+  <text x="689" y="308" text-anchor="middle" fill="#475569" font-size="11">压电片</text>
+  <text x="758" y="308" text-anchor="middle" fill="#c2410c" font-size="11" font-weight="700">硬质AB胶</text>
+  <text x="802" y="236" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">极轻刀尖</text>
+
+  <!-- 右侧文字说明 -->
+  <g font-size="12.5" fill="#334155">
+    <text x="850" y="206" font-weight="800" fill="#0f172a">功率：0.2W ~ 0.5W（空气耦合）</text>
+    <text x="850" y="229">• 驱动电压：35 ~ 45 Vpp（12V LC 谐振）</text>
+    <text x="850" y="251">• 机械推力极小，必须拆掉防尘网并</text>
+    <text x="860" y="270">用<tspan font-weight="700" fill="#dc2626">极轻截断刀尖 + 硬质环氧胶</tspan>粘接</text>
+    <text x="850" y="294">• 效果：水滴雾化、轻切蜡块/薄泡沫</text>
+    <text x="850" y="314" fill="#d97706" font-weight="700">⚠ 绝对不可用热熔胶/软胶（吸能不震）</text>
+  </g>
+
+  <!-- 下半：50W 朗之万换能器剖面 -->
+  <rect x="646" y="344" width="548" height="186" rx="10" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <rect x="658" y="354" width="236" height="24" rx="6" fill="#dcfce7"/>
+  <text x="776" y="370" text-anchor="middle" fill="#15803d" font-size="12.5" font-weight="800">方案二：40kHz 50W 清洗振子（实用切割）</text>
+
+  <!-- 朗之万换能器剖面 -->
+  <rect x="664" y="406" width="28" height="72" rx="3" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
+  <rect x="692" y="406" width="12" height="72" fill="#facc15" stroke="#a16207" stroke-width="1.8"/>
+  <rect x="704" y="406" width="12" height="72" fill="#fde047" stroke="#a16207" stroke-width="1.8"/>
+  <!-- 铝质前盖板+阶梯变幅杆 -->
+  <polygon points="716,406 754,418 754,466 716,478" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+  <rect x="754" y="428" width="32" height="28" fill="#94a3b8" stroke="#334155" stroke-width="2"/>
+  <!-- 紧固螺丝刀夹 + 笔刀片 -->
+  <polygon points="786,435 838,442 786,449" fill="#f1f5f9" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="678" y="497" text-anchor="middle" fill="#475569" font-size="11">钢背块</text>
+  <text x="704" y="497" text-anchor="middle" fill="#a16207" font-size="11" font-weight="700">双压电环</text>
+  <text x="760" y="497" text-anchor="middle" fill="#334155" font-size="11">铝变幅杆</text>
+  <text x="816" y="424" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="700">30°美工刀</text>
+
+  <g font-size="12.5" fill="#334155">
+    <text x="850" y="402" font-weight="800" fill="#0f172a">功率：35W ~ 50W（螺栓预紧压电陶瓷）</text>
+    <text x="850" y="425">• 驱动电压：200 ~ 350 Vrms（推挽升压）</text>
+    <text x="850" y="447">• 价格：网购 40kHz 50W 清洗振子 ¥15~25</text>
+    <text x="850" y="469">• 刀片通过 M10 螺柱 + 铝刀夹刚性锁紧</text>
+    <text x="850" y="491" fill="#15803d" font-weight="700">✓ 效果：如切黄油般切 3D打印件/ABS/亚克力</text>
+    <text x="850" y="513" fill="#dc2626" font-weight="700">⚡ 注意：次级为高频高压，务必做好绝缘手柄</text>
+  </g>
+
+  <!-- 底部横跨卡片：LC 串联谐振升压原理与扫频曲线 -->
+  <rect x="24" y="564" width="1192" height="234" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.6"/>
+  <text x="46" y="594" fill="#0f172a" font-size="17" font-weight="800">3. 为什么驱动压电片必须串联「匹配电感 L」并「手动扫频」？</text>
+
+  <!-- 左侧：方波变正弦升压示意图 -->
+  <rect x="46" y="610" width="350" height="168" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="62" y="632" fill="#2563eb" font-size="13" font-weight="800">输入：推挽输出 10Vpp 方波</text>
+  <polyline points="64,686 64,650 104,650 104,686 144,686 144,650 184,650 184,686 224,686 224,650 264,650 264,686 304,686"
+            fill="none" stroke="#2563eb" stroke-width="2.5" stroke-linejoin="round"/>
+  <text x="314" y="672" fill="#2563eb" font-size="11.5" font-weight="700">~10Vpp</text>
+
+  <text x="62" y="712" fill="#16a34a" font-size="13" font-weight="800">经过 L1(6.8mH) 谐振后：探头两端正弦波</text>
+  <path d="M 64 745 Q 84 712 104 745 T 144 745 T 184 745 T 224 745 T 264 745 T 304 745"
+        fill="none" stroke="#16a34a" stroke-width="2.8"/>
+  <text x="314" y="749" fill="#16a34a" font-size="11.5" font-weight="800">~40Vpp!</text>
+  <text x="62" y="770" fill="#64748b" font-size="11">L 抵消压电片容抗 Xc，实现无变压器 4 倍升压与滤波</text>
+
+  <!-- 中间：谐振峰偏移曲线 -->
+  <rect x="414" y="610" width="384" height="168" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="430" y="632" fill="#0f172a" font-size="13" font-weight="800">加装刀片后的机械谐振点偏移（振幅 vs 频率）</text>
+  <!-- 坐标轴 -->
+  <line x1="444" y1="746" x2="774" y2="746" stroke="#475569" stroke-width="1.8"/>
+  <line x1="444" y1="746" x2="444" y2="646" stroke="#475569" stroke-width="1.8"/>
+  <text x="756" y="764" fill="#64748b" font-size="11">频率 f</text>
+  <text x="452" y="656" fill="#64748b" font-size="11">振幅</text>
+  <!-- 空载 40kHz 峰（虚线） -->
+  <path d="M 590 745 Q 675 744 695 656 Q 715 744 762 745" fill="none" stroke="#94a3b8" stroke-width="2.2" stroke-dasharray="5 3"/>
+  <text x="695" y="652" text-anchor="middle" fill="#64748b" font-size="11" font-weight="700">空载 40kHz</text>
+  <!-- 粘刀片后 32kHz 峰（实线） -->
+  <path d="M 468 745 Q 548 744 570 666 Q 592 744 654 745" fill="#fef3c7" fill-opacity="0.55" stroke="#d97706" stroke-width="2.6"/>
+  <text x="570" y="662" text-anchor="middle" fill="#b45309" font-size="11.5" font-weight="800">粘刀后下移 (~28-38kHz)</text>
+  <!-- 左移箭头 -->
+  <line x1="668" y1="684" x2="604" y2="684" stroke="#dc2626" stroke-width="2.2"/>
+  <polygon points="596,684 606,679 606,689" fill="#dc2626"/>
+  <text x="636" y="677" text-anchor="middle" fill="#dc2626" font-size="10.5" font-weight="700">质量负载</text>
+  <text x="462" y="764" fill="#64748b" font-size="11">23kHz</text>
+  <text x="570" y="764" text-anchor="middle" fill="#b45309" font-size="11" font-weight="700">扫频寻找此峰</text>
+  <text x="695" y="764" text-anchor="middle" fill="#64748b" font-size="11">40kHz</text>
+
+  <!-- 右侧：无示波器找谐振点方法 -->
+  <rect x="816" y="610" width="378" height="168" rx="8" fill="#fffbeb" stroke="#fcd34d" stroke-width="1.6"/>
+  <text x="834" y="634" fill="#92400e" font-size="14" font-weight="800">无示波器调谐秘籍（水滴法 + 电流法）</text>
+  <g font-size="12.5" fill="#78350f">
+    <text x="834" y="660">1. 在探头中心或刀尖滴一粒极小的<tspan font-weight="800">水珠</tspan>。</text>
+    <text x="834" y="684">2. 通电 12V，极缓慢旋转多圈电位器 <tspan font-weight="800">RP1</tspan>。</text>
+    <text x="834" y="708">3. 撞上谐振点瞬间：水珠突然<tspan font-weight="800" fill="#dc2626">剧烈起皱/冒白雾</tspan>，</text>
+    <text x="850" y="728">同时伴有细微「滋滋」声，即锁定最佳频率！</text>
+    <text x="834" y="754">4. 若串万用表 mA 档，谐振点处电流出现明显峰值。</text>
+  </g>
+</svg>
