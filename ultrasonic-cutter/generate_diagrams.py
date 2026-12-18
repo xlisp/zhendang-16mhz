@@ -517,18 +517,18 @@ def build_plan1_schematic_svg() -> str:
     W, H = 1280, 820
 
     # 关键坐标
-    Y_VCC = 135
-    Y_GND = 545
+    Y_VCC = 166
+    Y_GND = 548
 
     # NE555 矩形框
-    IC_X, IC_Y, IC_W, IC_H = 310, 215, 195, 225
+    IC_X, IC_Y, IC_W, IC_H = 330, 224, 185, 222
 
     # Q1 (S8050) 和 Q2 (S8550)
-    q1_svg, q1 = svg_npn_bjt(695, 250)
-    q2_svg, q2 = svg_pnp_bjt(695, 410)
+    q1_svg, q1 = svg_npn_bjt(700, 258)
+    q2_svg, q2 = svg_pnp_bjt(700, 418)
 
     # 电位器 RP1
-    pot_svg, _ = svg_pot_v(190, 295, 395, wiper_left=True, color=ACCENT_AMBER)
+    pot_svg, _ = svg_pot_v(196, 304, 398, wiper_left=True, color=ACCENT_AMBER)
 
     parts = [
         f'<svg width="{W}" height="{H}" viewBox="0 0 {W} {H}" xmlns="http://www.w3.org/2000/svg">',
@@ -540,75 +540,75 @@ def build_plan1_schematic_svg() -> str:
         '<text x="48" y="72" fill="#94a3b8" font-size="13.5">频率可调范围 23.6 ~ 68.5 kHz（~51% 占空比） · 无变压器实现 ~40 Vpp 正弦波驱动 · 适合万能板快速搭建与原理验证</text>',
 
         # 区域分区背景虚线框
-        '<rect x="40" y="102" width="505" height="495" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 4"/>',
-        '<text x="56" y="122" fill="#2563eb" font-size="13" font-weight="800">① 可调频方波发生级（23.6 ~ 68.5 kHz）</text>',
+        '<rect x="34" y="100" width="516" height="498" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 4"/>',
+        '<text x="50" y="121" fill="#2563eb" font-size="13" font-weight="800">① 可调频方波发生级（23.6 ~ 68.5 kHz）</text>',
 
-        '<rect x="565" y="102" width="275" height="495" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 4"/>',
-        '<text x="581" y="122" fill="#7c3aed" font-size="13" font-weight="800">② 图腾柱推挽缓冲 + 钳位保护</text>',
+        '<rect x="566" y="100" width="278" height="498" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 4"/>',
+        '<text x="582" y="121" fill="#7c3aed" font-size="13" font-weight="800">② 图腾柱推挽缓冲 + 钳位保护</text>',
 
-        '<rect x="860" y="102" width="396" height="495" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6 4"/>',
-        '<text x="876" y="122" fill="#15803d" font-size="13" font-weight="800">③ LC 串联谐振升压 &amp; SR04 换能器</text>',
+        '<rect x="860" y="100" width="396" height="498" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.5" stroke-dasharray="6 4"/>',
+        '<text x="876" y="121" fill="#15803d" font-size="13" font-weight="800">③ LC 串联谐振升压 &amp; SR04 换能器</text>',
 
         # 电源轨 (+12V) 与地轨 (GND)
-        svg_vcc(90, Y_VCC, "+12V DC"),
-        svg_line(90, Y_VCC, 785, Y_VCC, ACCENT_RED, 2.8),
-        svg_line(90, Y_GND, 1140, Y_GND, WIRE, 2.8),
-        svg_gnd(1140, Y_GND),
-        svg_gnd(408, Y_GND),
+        svg_vcc(86, Y_VCC, "+12V DC"),
+        svg_line(86, Y_VCC, 788, Y_VCC, ACCENT_RED, 2.8),
+        svg_line(86, Y_GND, 1118, Y_GND, WIRE, 2.8),
+        svg_gnd(1118, Y_GND),
+        svg_gnd(422, Y_GND),
 
         # 电源去耦 C3 (100uF) & C4 (0.1uF)
-        svg_dot(90, Y_VCC, ACCENT_RED),
-        svg_ecap_v(90, Y_VCC, Y_GND),
-        svg_dot(90, Y_GND),
-        '<text x="54" y="328" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">C3</text>',
-        '<text x="54" y="345" text-anchor="middle" fill="#475569" font-size="11.5">100µF</text>',
-        '<text x="54" y="361" text-anchor="middle" fill="#64748b" font-size="10.5">≥16V</text>',
+        svg_dot(86, Y_VCC, ACCENT_RED),
+        svg_ecap_v(86, Y_VCC, Y_GND),
+        svg_dot(86, Y_GND),
+        '<text x="54" y="340" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">C3</text>',
+        '<text x="54" y="356" text-anchor="middle" fill="#475569" font-size="11">100µF</text>',
+        '<text x="54" y="371" text-anchor="middle" fill="#64748b" font-size="10.5">≥16V</text>',
 
         svg_dot(132, Y_VCC, ACCENT_RED),
         svg_cap_v(132, Y_VCC, Y_GND),
         svg_dot(132, Y_GND),
-        '<text x="132" y="294" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">C4</text>',
-        '<text x="132" y="310" text-anchor="middle" fill="#475569" font-size="11">0.1µF</text>',
+        '<text x="150" y="346" fill="#0f172a" font-size="12" font-weight="800">C4</text>',
+        '<text x="150" y="362" fill="#475569" font-size="11">0.1µF</text>',
 
-        # R1 (1k) + R2 (10k) + RP1 (20k) + C1 (1nF) 定时支路 (x=190)
-        svg_dot(190, Y_VCC, ACCENT_RED),
-        svg_resistor_v(190, Y_VCC, 215),
-        '<text x="212" y="173" fill="#0f172a" font-size="12.5" font-weight="800">R1</text>',
-        '<text x="212" y="189" fill="#475569" font-size="11.5">1kΩ</text>',
+        # R1 (1k) + R2 (10k) + RP1 (20k) + C1 (1nF) 定时支路 (x=196)
+        svg_dot(196, Y_VCC, ACCENT_RED),
+        svg_resistor_v(196, Y_VCC, 234),
+        '<text x="216" y="196" fill="#0f172a" font-size="12.5" font-weight="800">R1</text>',
+        '<text x="216" y="212" fill="#475569" font-size="11.5">1kΩ</text>',
 
-        # R1 下端 y=215 -> y=235 接 Pin 7 (y=255)
-        svg_line(190, 215, 190, 235),
-        svg_dot(190, 235),
-        svg_line(190, 235, 255, 235),
-        svg_line(255, 235, 255, 255),
-        svg_line(255, 255, IC_X, 255),
+        # R1 下端 y=234 -> y=246 接 Pin 7 (y=262)
+        svg_line(196, 234, 196, 246),
+        svg_dot(196, 246),
+        svg_line(196, 246, 286, 246),
+        svg_line(286, 246, 286, 262),
+        svg_line(286, 262, IC_X, 262),
 
-        # R2 (10k) y=235..295
-        svg_resistor_v(190, 235, 295),
-        '<text x="212" y="264" fill="#0f172a" font-size="12.5" font-weight="800">R2</text>',
-        '<text x="212" y="280" fill="#475569" font-size="11.5">10kΩ</text>',
+        # R2 (10k) y=246..304
+        svg_resistor_v(196, 246, 304),
+        '<text x="216" y="274" fill="#0f172a" font-size="12.5" font-weight="800">R2</text>',
+        '<text x="216" y="290" fill="#475569" font-size="11.5">10kΩ</text>',
 
-        # RP1 (20k 多圈电位器) y=295..395
+        # RP1 (20k 多圈电位器) y=304..398
         pot_svg,
-        '<text x="214" y="338" fill="#b45309" font-size="12.5" font-weight="800">RP1</text>',
-        '<text x="214" y="354" fill="#b45309" font-size="11.5">20kΩ 多圈</text>',
-        '<text x="214" y="370" fill="#64748b" font-size="10.5">(调频率)</text>',
+        '<text x="216" y="342" fill="#b45309" font-size="12.5" font-weight="800">RP1</text>',
+        '<text x="216" y="358" fill="#b45309" font-size="11.5">20kΩ 多圈</text>',
+        '<text x="216" y="373" fill="#64748b" font-size="10.5">(调频率)</text>',
 
-        # Pin 6 & Pin 2 节点 (y=405)
-        svg_line(190, 395, 190, 412),
-        svg_dot(190, 412),
-        svg_line(190, 412, 265, 412),
-        svg_dot(265, 412),
-        svg_line(265, 330, 265, 412),
-        svg_line(265, 330, IC_X, 330),  # Pin 6
-        svg_line(265, 412, IC_X, 412),  # Pin 2
+        # Pin 6 & Pin 2 节点 (y=414)
+        svg_line(196, 398, 196, 414),
+        svg_dot(196, 414),
+        svg_line(196, 414, 290, 414),
+        svg_dot(290, 414),
+        svg_line(290, 338, 290, 414),
+        svg_line(290, 338, IC_X, 338),  # Pin 6
+        svg_line(290, 414, IC_X, 414),  # Pin 2
 
-        # C1 (1nF) y=412..Y_GND
-        svg_cap_v(190, 412, Y_GND, ACCENT_BLUE),
-        svg_dot(190, Y_GND),
-        '<text x="215" y="476" fill="#2563eb" font-size="12.5" font-weight="800">C1</text>',
-        '<text x="215" y="492" fill="#2563eb" font-size="11.5">1nF (102)</text>',
-        '<text x="215" y="508" fill="#64748b" font-size="10.5">C0G/涤纶</text>',
+        # C1 (1nF) y=414..Y_GND
+        svg_cap_v(196, 414, Y_GND, ACCENT_BLUE),
+        svg_dot(196, Y_GND),
+        '<text x="218" y="476" fill="#2563eb" font-size="12.5" font-weight="800">C1</text>',
+        '<text x="218" y="492" fill="#2563eb" font-size="11.5">1nF (102)</text>',
+        '<text x="218" y="508" fill="#64748b" font-size="10.5">C0G/涤纶</text>',
 
         # NE555 芯片本体
         f'<rect x="{IC_X}" y="{IC_Y}" width="{IC_W}" height="{IC_H}" rx="8" fill="#ffffff" stroke="{SYM}" stroke-width="2.8"/>',
@@ -616,59 +616,59 @@ def build_plan1_schematic_svg() -> str:
         f'<text x="{IC_X + IC_W/2}" y="{IC_Y + 22}" text-anchor="middle" fill="#1d4ed8" font-size="15.5" font-weight="800">IC1: NE555</text>',
 
         # NE555 顶部引脚：Pin 8 (VCC) & Pin 4 (RESET)
-        svg_line(365, Y_VCC, 365, IC_Y, ACCENT_RED, 2.4),
-        svg_dot(365, Y_VCC, ACCENT_RED),
-        '<text x="365" y="207" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="800">8</text>',
-        '<text x="365" y="264" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">VCC</text>',
+        svg_line(382, Y_VCC, 382, IC_Y, ACCENT_RED, 2.4),
+        svg_dot(382, Y_VCC, ACCENT_RED),
+        '<text x="392" y="214" fill="#dc2626" font-size="11.5" font-weight="800">8</text>',
+        '<text x="382" y="274" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">VCC</text>',
 
-        svg_line(450, Y_VCC, 450, IC_Y, ACCENT_RED, 2.4),
-        svg_dot(450, Y_VCC, ACCENT_RED),
-        '<text x="450" y="207" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="800">4</text>',
-        '<text x="450" y="264" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">RST</text>',
+        svg_line(462, Y_VCC, 462, IC_Y, ACCENT_RED, 2.4),
+        svg_dot(462, Y_VCC, ACCENT_RED),
+        '<text x="472" y="214" fill="#dc2626" font-size="11.5" font-weight="800">4</text>',
+        '<text x="462" y="274" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">RST</text>',
 
         # NE555 左侧引脚标注
-        '<text x="302" y="249" text-anchor="end" fill="#0f172a" font-size="11" font-weight="800">7</text>',
-        '<text x="318" y="259" fill="#475569" font-size="11" font-weight="700">DIS</text>',
+        '<text x="322" y="256" text-anchor="end" fill="#0f172a" font-size="11" font-weight="800">7</text>',
+        '<text x="338" y="266" fill="#475569" font-size="11" font-weight="700">DIS</text>',
 
-        '<text x="302" y="324" text-anchor="end" fill="#0f172a" font-size="11" font-weight="800">6</text>',
-        '<text x="318" y="334" fill="#475569" font-size="11" font-weight="700">THR</text>',
+        '<text x="322" y="332" text-anchor="end" fill="#0f172a" font-size="11" font-weight="800">6</text>',
+        '<text x="338" y="342" fill="#475569" font-size="11" font-weight="700">THR</text>',
 
-        '<text x="302" y="406" text-anchor="end" fill="#0f172a" font-size="11" font-weight="800">2</text>',
-        '<text x="318" y="416" fill="#475569" font-size="11" font-weight="700">TRG</text>',
+        '<text x="322" y="408" text-anchor="end" fill="#0f172a" font-size="11" font-weight="800">2</text>',
+        '<text x="338" y="418" fill="#475569" font-size="11" font-weight="700">TRG</text>',
 
-        # NE555 右侧输出 Pin 3 (y=330)
-        '<text x="513" y="324" fill="#2563eb" font-size="11" font-weight="800">3</text>',
-        '<text x="497" y="334" text-anchor="end" fill="#2563eb" font-size="11.5" font-weight="800">OUT</text>',
+        # NE555 右侧输出 Pin 3 (y=338)
+        '<text x="523" y="332" fill="#2563eb" font-size="11" font-weight="800">3</text>',
+        '<text x="507" y="342" text-anchor="end" fill="#2563eb" font-size="11.5" font-weight="800">OUT</text>',
 
         # NE555 底部引脚：Pin 1 (GND) & Pin 5 (CTRL -> C2 10nF -> GND)
-        svg_line(365, IC_Y + IC_H, 365, Y_GND),
-        svg_dot(365, Y_GND),
-        '<text x="365" y="456" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">1</text>',
-        '<text x="365" y="432" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">GND</text>',
+        svg_line(382, IC_Y + IC_H, 382, Y_GND),
+        svg_dot(382, Y_GND),
+        '<text x="392" y="464" fill="#0f172a" font-size="11.5" font-weight="800">1</text>',
+        '<text x="382" y="438" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">GND</text>',
 
-        svg_cap_v(450, IC_Y + IC_H, Y_GND),
-        svg_dot(450, Y_GND),
-        '<text x="450" y="456" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">5</text>',
-        '<text x="450" y="432" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">CV</text>',
-        '<text x="472" y="492" fill="#0f172a" font-size="12" font-weight="800">C2</text>',
-        '<text x="472" y="508" fill="#475569" font-size="11">10nF (103)</text>',
+        svg_cap_v(462, IC_Y + IC_H, Y_GND),
+        svg_dot(462, Y_GND),
+        '<text x="472" y="464" fill="#0f172a" font-size="11.5" font-weight="800">5</text>',
+        '<text x="462" y="438" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">CV</text>',
+        '<text x="482" y="496" fill="#0f172a" font-size="12" font-weight="800">C2</text>',
+        '<text x="482" y="512" fill="#475569" font-size="11">10nF (103)</text>',
 
         # Pin 3 -> R3 (100Ω) -> Q1/Q2 基极
-        svg_resistor_h(IC_X + IC_W, 615, 330),
-        '<text x="560" y="312" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">R3 100Ω</text>',
-        svg_dot(615, 330),
-        svg_line(615, q1["B"][1], 615, q2["B"][1]),
-        svg_line(615, q1["B"][1], q1["B"][0], q1["B"][1]),
-        svg_line(615, q2["B"][1], q2["B"][0], q2["B"][1]),
+        svg_resistor_h(IC_X + IC_W, 620, 338),
+        '<text x="568" y="320" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">R3 100Ω</text>',
+        svg_dot(620, 338),
+        svg_line(620, q1["B"][1], 620, q2["B"][1]),
+        svg_line(620, q1["B"][1], q1["B"][0], q1["B"][1]),
+        svg_line(620, q2["B"][1], q2["B"][0], q2["B"][1]),
 
         # Q1 (S8050) & Q2 (S8550)
         q1_svg,
-        '<text x="646" y="218" fill="#0f172a" font-size="13" font-weight="800">Q1</text>',
-        '<text x="630" y="233" fill="#475569" font-size="11.5">S8050</text>',
+        '<text x="650" y="226" fill="#0f172a" font-size="13" font-weight="800">Q1</text>',
+        '<text x="634" y="241" fill="#475569" font-size="11.5">S8050</text>',
 
         q2_svg,
-        '<text x="646" y="448" fill="#0f172a" font-size="13" font-weight="800">Q2</text>',
-        '<text x="630" y="463" fill="#475569" font-size="11.5">S8550</text>',
+        '<text x="650" y="456" fill="#0f172a" font-size="13" font-weight="800">Q2</text>',
+        '<text x="634" y="471" fill="#475569" font-size="11.5">S8550</text>',
 
         # Q1 C -> +12V, Q2 C -> GND, Q1 E <-> Q2 E 输出节点
         svg_line(q1["C"][0], Y_VCC, q1["C"][0], q1["C"][1], ACCENT_RED, 2.4),
@@ -678,92 +678,93 @@ def build_plan1_schematic_svg() -> str:
         svg_dot(q2["C"][0], Y_GND),
 
         svg_line(q1["E"][0], q1["E"][1], q2["E"][0], q2["E"][1]),
-        svg_dot(q1["E"][0], 330, ACCENT_PURPLE, 4.8),
+        svg_dot(q1["E"][0], 338, ACCENT_PURPLE, 4.8),
 
-        # 钳位二极管 D1, D2 (x=785)
-        svg_line(q1["E"][0], 330, 880, 330),
-        svg_dot(785, 330, ACCENT_PURPLE),
-        svg_diode_v_up(785, Y_VCC, 330, ACCENT_PURPLE),
-        svg_dot(785, Y_VCC, ACCENT_RED),
-        '<text x="802" y="230" fill="#7c3aed" font-size="12" font-weight="800">D1</text>',
-        '<text x="802" y="246" fill="#64748b" font-size="10.5">1N5819</text>',
+        # 钳位二极管 D1, D2 (x=788)
+        svg_line(q1["E"][0], 338, 878, 338),
+        svg_dot(788, 338, ACCENT_PURPLE),
+        svg_diode_v_up(788, Y_VCC, 338, ACCENT_PURPLE),
+        svg_dot(788, Y_VCC, ACCENT_RED),
+        '<text x="803" y="246" fill="#7c3aed" font-size="12" font-weight="800">D1</text>',
+        '<text x="803" y="262" fill="#64748b" font-size="10.5">1N5819</text>',
 
-        svg_diode_v_up(785, 330, Y_GND, ACCENT_PURPLE),
-        svg_dot(785, Y_GND),
-        '<text x="802" y="438" fill="#7c3aed" font-size="12" font-weight="800">D2</text>',
-        '<text x="802" y="454" fill="#64748b" font-size="10.5">1N5819</text>',
+        svg_diode_v_up(788, 338, Y_GND, ACCENT_PURPLE),
+        svg_dot(788, Y_GND),
+        '<text x="803" y="446" fill="#7c3aed" font-size="12" font-weight="800">D2</text>',
+        '<text x="803" y="462" fill="#64748b" font-size="10.5">1N5819</text>',
 
         # 测试点 TP1
-        '<circle cx="842" cy="330" r="5" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>',
-        '<text x="842" y="314" text-anchor="middle" fill="#7c3aed" font-size="11.5" font-weight="800">TP1</text>',
-        '<text x="842" y="352" text-anchor="middle" fill="#64748b" font-size="10.5">~10Vpp方波</text>',
+        '<circle cx="842" cy="338" r="5" fill="#ffffff" stroke="#7c3aed" stroke-width="2.5"/>',
+        '<text x="842" y="322" text-anchor="middle" fill="#7c3aed" font-size="11.5" font-weight="800">TP1</text>',
+        '<text x="842" y="360" text-anchor="middle" fill="#64748b" font-size="10.5">~9Vpp方波</text>',
 
         # C5 (0.1uF 隔直) -> R4 (220Ω 阻尼) -> L1 (6.8mH 谐振电感)
-        svg_cap_h(880, 945, 330, ACCENT_BLUE),
-        '<text x="912" y="302" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">C5</text>',
-        '<text x="912" y="358" text-anchor="middle" fill="#475569" font-size="11">0.1µF/100V</text>',
+        svg_cap_h(878, 938, 338, ACCENT_BLUE),
+        '<text x="908" y="310" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">C5</text>',
+        '<text x="908" y="366" text-anchor="middle" fill="#475569" font-size="11">0.1µF/100V</text>',
 
-        svg_resistor_h(945, 1025, 330, SYM),
-        '<text x="985" y="308" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">R4</text>',
-        '<text x="985" y="358" text-anchor="middle" fill="#475569" font-size="11">220Ω (1/2W)</text>',
+        svg_resistor_h(938, 1012, 338, SYM),
+        '<text x="975" y="314" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">R4</text>',
+        '<text x="975" y="366" text-anchor="middle" fill="#475569" font-size="11">220Ω (1/2W)</text>',
 
-        svg_inductor_h(1025, 1140, 330, ACCENT_GREEN, turns=4),
-        '<text x="1082" y="302" text-anchor="middle" fill="#15803d" font-size="13" font-weight="800">L1 6.8mH</text>',
-        '<text x="1082" y="358" text-anchor="middle" fill="#15803d" font-size="11">(6.8~8.2mH)</text>',
+        svg_inductor_h(1012, 1118, 338, ACCENT_GREEN, turns=4),
+        '<text x="1065" y="310" text-anchor="middle" fill="#15803d" font-size="13" font-weight="800">L1 6.8mH</text>',
+        '<text x="1065" y="366" text-anchor="middle" fill="#15803d" font-size="11">(6.8~8.2mH)</text>',
 
         # 测试点 TP2（压电片高压谐振点）
-        svg_dot(1140, 330, ACCENT_RED, 5.0),
-        '<text x="1178" y="314" fill="#dc2626" font-size="12" font-weight="800">TP2 (谐振升压)</text>',
-        '<text x="1178" y="332" fill="#dc2626" font-size="11.5" font-weight="700">~35~45 Vpp 正弦</text>',
+        svg_dot(1118, 338, ACCENT_RED, 5.0),
+        '<text x="1156" y="290" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="800">TP2（谐振升压点）</text>',
+        '<text x="1156" y="309" text-anchor="middle" fill="#dc2626" font-size="11.5" font-weight="700">~35~45 Vpp 正弦波</text>',
+        svg_line(1118, 338, 1142, 316, ACCENT_RED, 1.5, "3 2"),
 
         # SR04 40kHz T 发射头
-        svg_piezo_v(1140, 330, Y_GND, ACCENT_CYAN),
-        '<text x="1185" y="425" fill="#0891b2" font-size="14" font-weight="800">SR04 T 头</text>',
-        '<text x="1185" y="445" fill="#334155" font-size="12">TCT40-16T</text>',
-        '<text x="1185" y="464" fill="#64748b" font-size="11.5">C₀ ≈ 2.2 nF</text>',
-        '<text x="1185" y="482" fill="#b45309" font-size="11.5" font-weight="700">粘极轻刀尖</text>',
+        svg_piezo_v(1118, 338, Y_GND, ACCENT_CYAN),
+        '<text x="1158" y="426" fill="#0891b2" font-size="14" font-weight="800">SR04 T 头</text>',
+        '<text x="1158" y="446" fill="#334155" font-size="12">TCT40-16T</text>',
+        '<text x="1158" y="465" fill="#64748b" font-size="11.5">C₀ ≈ 2.2 nF</text>',
+        '<text x="1158" y="484" fill="#b45309" font-size="11.5" font-weight="700">粘极轻刀尖</text>',
 
         # 底部信息卡片区（引脚封装 + 核心参数计算）
         # 卡 1：NE555 DIP-8 俯视引脚图
-        '<rect x="40" y="616" width="320" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-        '<text x="200" y="640" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="800">NE555（DIP-8 俯视引脚）</text>',
-        '<rect x="145" y="654" width="110" height="118" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>',
-        '<path d="M 188 654 A 12 12 0 0 0 212 654" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>',
-        '<text x="200" y="718" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700" font-family="monospace">NE555</text>',
+        '<rect x="34" y="616" width="320" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
+        '<text x="194" y="640" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="800">NE555（DIP-8 俯视引脚）</text>',
+        '<rect x="139" y="654" width="110" height="118" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>',
+        '<path d="M 182 654 A 12 12 0 0 0 206 654" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>',
+        '<text x="194" y="718" text-anchor="middle" fill="#e2e8f0" font-size="14" font-weight="700" font-family="monospace">NE555</text>',
         # 左 1-4 脚
-        '<text x="136" y="676" text-anchor="end" fill="#0f172a" font-size="12" font-weight="700">1: GND</text>',
-        '<text x="136" y="702" text-anchor="end" fill="#2563eb" font-size="12" font-weight="700">2: TRIG</text>',
-        '<text x="136" y="728" text-anchor="end" fill="#7c3aed" font-size="12" font-weight="700">3: OUT</text>',
-        '<text x="136" y="754" text-anchor="end" fill="#dc2626" font-size="12" font-weight="700">4: RESET</text>',
+        '<text x="130" y="676" text-anchor="end" fill="#0f172a" font-size="12" font-weight="700">1: GND</text>',
+        '<text x="130" y="702" text-anchor="end" fill="#2563eb" font-size="12" font-weight="700">2: TRIG</text>',
+        '<text x="130" y="728" text-anchor="end" fill="#7c3aed" font-size="12" font-weight="700">3: OUT</text>',
+        '<text x="130" y="754" text-anchor="end" fill="#dc2626" font-size="12" font-weight="700">4: RESET</text>',
         # 右 8-5 脚
-        '<text x="264" y="676" fill="#dc2626" font-size="12" font-weight="700">8: +12V</text>',
-        '<text x="264" y="702" fill="#0f172a" font-size="12" font-weight="700">7: DISCH</text>',
-        '<text x="264" y="728" fill="#2563eb" font-size="12" font-weight="700">6: THRES</text>',
-        '<text x="264" y="754" fill="#64748b" font-size="12" font-weight="700">5: CTRL</text>',
+        '<text x="258" y="676" fill="#dc2626" font-size="12" font-weight="700">8: +12V</text>',
+        '<text x="258" y="702" fill="#0f172a" font-size="12" font-weight="700">7: DISCH</text>',
+        '<text x="258" y="728" fill="#2563eb" font-size="12" font-weight="700">6: THRES</text>',
+        '<text x="258" y="754" fill="#64748b" font-size="12" font-weight="700">5: CTRL</text>',
 
         # 卡 2：S8050 / S8550 TO-92 引脚图
-        '<rect x="380" y="616" width="300" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-        '<text x="530" y="640" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="800">S8050 / S8550（TO-92 面对字面）</text>',
-        '<path d="M 476 694 L 584 694 A 54 34 0 0 0 476 694 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>',
-        '<rect x="476" y="694" width="108" height="30" rx="2" fill="#1e293b"/>',
-        '<text x="530" y="713" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="monospace">S8050 / S8550</text>',
-        svg_line(496, 724, 496, 760, "#475569", 3.5),
-        svg_line(530, 724, 530, 760, "#475569", 3.5),
-        svg_line(564, 724, 564, 760, "#475569", 3.5),
-        '<text x="496" y="778" text-anchor="middle" fill="#16a34a" font-size="12.5" font-weight="800">1: E</text>',
-        '<text x="530" y="778" text-anchor="middle" fill="#2563eb" font-size="12.5" font-weight="800">2: B</text>',
-        '<text x="564" y="778" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="800">3: C</text>',
-        '<text x="530" y="793" text-anchor="middle" fill="#64748b" font-size="10.5">（注意：美标 2N3904 为 E-B-C，S8050 同为 E-B-C）</text>',
+        '<rect x="374" y="616" width="300" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
+        '<text x="524" y="640" text-anchor="middle" fill="#0f172a" font-size="14" font-weight="800">S8050 / S8550（TO-92 面对字面）</text>',
+        '<path d="M 470 694 L 578 694 A 54 34 0 0 0 470 694 Z" fill="#1e293b" stroke="#0f172a" stroke-width="2"/>',
+        '<rect x="470" y="694" width="108" height="30" rx="2" fill="#1e293b"/>',
+        '<text x="524" y="713" text-anchor="middle" fill="#e2e8f0" font-size="13" font-weight="700" font-family="monospace">S8050 / S8550</text>',
+        svg_line(490, 724, 490, 760, "#475569", 3.5),
+        svg_line(524, 724, 524, 760, "#475569", 3.5),
+        svg_line(558, 724, 558, 760, "#475569", 3.5),
+        '<text x="490" y="778" text-anchor="middle" fill="#16a34a" font-size="12.5" font-weight="800">1: E</text>',
+        '<text x="524" y="778" text-anchor="middle" fill="#2563eb" font-size="12.5" font-weight="800">2: B</text>',
+        '<text x="558" y="778" text-anchor="middle" fill="#dc2626" font-size="12.5" font-weight="800">3: C</text>',
+        '<text x="524" y="793" text-anchor="middle" fill="#64748b" font-size="10.5">（注意：2N3904 与 S8050 均为 E-B-C 排列）</text>',
 
         # 卡 3：核心参数与调试要点
-        '<rect x="700" y="616" width="556" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-        '<text x="720" y="642" fill="#0f172a" font-size="14.5" font-weight="800">核心公式与安全校核</text>',
-        '<g font-size="12.5" fill="#334155">',
-        '<text x="720" y="668">• 振荡频率：f ≈ 1.44 / [(R1 + 2·(R2 + RP1)) · C1]  →  RP1 = 7.5kΩ 时精确输出 <tspan font-weight="800" fill="#2563eb">40.0 kHz</tspan></text>',
-        '<text x="720" y="692">• 匹配电感：L1 = 1 / [(2πf)² · C₀]  →  40kHz / 2.2nF 对应 <tspan font-weight="800" fill="#15803d">7.2 mH</tspan>（实选 6.8mH 或 8.2mH）</text>',
-        '<text x="720" y="716">• 电压校核：R4 = 220Ω 时，谐振电流约 6~10 mA，探头电压约 <tspan font-weight="800" fill="#dc2626">35~45 Vpp</tspan>（&lt;60Vpp 安全）</text>',
-        '<text x="720" y="740">• 无电感替代：手头暂时没 6.8mH 电感时，可先短接 L1 直接测试，但振幅仅为有电感时的 1/4。</text>',
-        '<text x="720" y="764" fill="#b45309" font-weight="700">• 实操建议：先不粘刀片用「水滴法」调出 40kHz 雾化，再粘极轻刀尖并顺时针加大 RP1 向下扫频！</text>',
+        '<rect x="694" y="616" width="562" height="182" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
+        '<text x="712" y="642" fill="#0f172a" font-size="14.5" font-weight="800">核心公式与安全校核</text>',
+        '<g font-size="11.8" fill="#334155">',
+        '<text x="712" y="668">• 振荡频率：f ≈ 1.44 / [(R1 + 2·(R2 + RP1)) · C1] → RP1=7.5kΩ 时精确输出 <tspan font-weight="800" fill="#2563eb">40.0 kHz</tspan></text>',
+        '<text x="712" y="692">• 匹配电感：L1 = 1 / [(2πf)² · C₀] → 40kHz / 2.2nF 对应 <tspan font-weight="800" fill="#15803d">7.2 mH</tspan>（实选 6.8mH 或 8.2mH）</text>',
+        '<text x="712" y="716">• 电压校核：R4 = 220Ω 时，谐振电流约 6~10 mA，探头电压约 <tspan font-weight="800" fill="#dc2626">35~45 Vpp</tspan>（&lt;60Vpp 安全）</text>',
+        '<text x="712" y="740">• 无电感替代：手头暂缺 6.8mH 电感时，可先短接 L1 测出起振，但振幅仅约为有电感时的 1/4。</text>',
+        '<text x="712" y="764" fill="#b45309" font-weight="700">• 实操顺序：先不粘刀片用「水滴法」调出 40kHz 雾化，再粘极轻刀尖并加大 RP1 向下扫频！</text>',
         '</g>',
 
         '</svg>',
@@ -778,14 +779,14 @@ def build_plan1_schematic_svg() -> str:
 def build_plan2_schematic_svg() -> str:
     W, H = 1280, 800
 
-    Y_VCC = 140
-    Y_GND = 535
+    Y_VCC = 168
+    Y_GND = 538
 
-    q1_svg, q1 = svg_nmos(625, 250)
-    q2_svg, q2 = svg_nmos(625, 420)
+    q1_svg, q1 = svg_nmos(622, 250)
+    q2_svg, q2 = svg_nmos(622, 420)
 
-    # 高频升压变压器 T1（初级中心抽头 x=780，铁芯 x=805/813，次级 x=838）
-    TX_P = 780
+    # 高频升压变压器 T1（初级中心抽头 x=782，铁芯 x=806/814，次级 x=838）
+    TX_P = 782
     TX_S = 838
 
     def v_coil(x: float, y_top: float, n: int, r: float, right_bulge: bool, color: str) -> str:
@@ -803,149 +804,150 @@ def build_plan2_schematic_svg() -> str:
         # 标题栏
         f'<rect x="24" y="18" width="{W - 48}" height="68" rx="12" fill="#0f172a"/>',
         '<text x="48" y="48" fill="#ffffff" font-size="21.5" font-weight="800">方案二：实用级 40kHz 50W 超声波美工刀驱动原理图（SG3525 + 双 MOS 推挽升压）</text>',
-        '<text x="48" y="72" fill="#94a3b8" font-size="13.5">12V/5A 输入 → EE28 高频变压器升压至 ~250 Vrms → 驱动 40kHz 50W 朗之万清洗振子（真正可切 PLA/ABS/亚克力）</text>',
+        '<text x="48" y="72" fill="#94a3b8" font-size="13.5">12V/5A 输入 → EE28 高频变压器升压至 ~240 Vrms → 驱动 40kHz 50W 朗之万清洗振子（真正可切 PLA/ABS/亚克力）</text>',
 
-        # 区域分区框
-        '<rect x="40" y="102" width="430" height="475" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 4"/>',
-        '<text x="56" y="122" fill="#2563eb" font-size="13" font-weight="800">① SG3525 互补 PWM 发生级（28~45kHz 带死区）</text>',
+        # 区域分区框（把 ②/③ 隔离线放在磁芯中线 x=810 处）
+        '<rect x="34" y="100" width="444" height="480" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 4"/>',
+        '<text x="50" y="121" fill="#2563eb" font-size="13" font-weight="800">① SG3525 互补 PWM 发生级（28~45kHz 带死区）</text>',
 
-        '<rect x="490" y="102" width="320" height="475" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 4"/>',
-        '<text x="506" y="122" fill="#7c3aed" font-size="13" font-weight="800">② 12V 大电流推挽功率级</text>',
+        '<rect x="492" y="100" width="318" height="480" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.4" stroke-dasharray="6 4"/>',
+        '<text x="508" y="121" fill="#7c3aed" font-size="13" font-weight="800">② 12V 大电流推挽功率级</text>',
 
-        '<rect x="822" y="102" width="434" height="475" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.6" stroke-dasharray="6 4"/>',
-        '<text x="838" y="122" fill="#dc2626" font-size="13" font-weight="800">③ 高压高频次级（⚡200~350 Vrms 注意隔离防触电）</text>',
+        '<rect x="814" y="100" width="442" height="480" rx="10" fill="#fef2f2" stroke="#fca5a5" stroke-width="1.6" stroke-dasharray="6 4"/>',
+        '<text x="830" y="121" fill="#dc2626" font-size="13" font-weight="800">③ 高压高频次级（⚡200~350 Vrms 注意隔离防触电）</text>',
 
         # 电源轨 & 地轨
-        svg_vcc(86, Y_VCC, "+12V (≥5A)"),
-        svg_line(86, Y_VCC, 780, Y_VCC, ACCENT_RED, 3.0),
-        svg_line(86, Y_GND, 665, Y_GND, WIRE, 3.0),
-        svg_gnd(86, Y_GND),
-        svg_gnd(637, Y_GND),
+        svg_vcc(80, Y_VCC, "+12V (≥5A)"),
+        svg_line(80, Y_VCC, 742, Y_VCC, ACCENT_RED, 3.0),
+        svg_line(80, Y_GND, 704, Y_GND, WIRE, 3.0),
+        svg_gnd(80, Y_GND),
+        svg_gnd(634, Y_GND),
 
-        # 输入大滤波电解电容
-        svg_dot(86, Y_VCC, ACCENT_RED),
-        svg_ecap_v(86, Y_VCC, Y_GND),
-        svg_dot(86, Y_GND),
-        '<text x="54" y="330" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">C_in</text>',
-        '<text x="54" y="346" text-anchor="middle" fill="#475569" font-size="11">1000µF</text>',
-        '<text x="54" y="362" text-anchor="middle" fill="#64748b" font-size="10.5">25V</text>',
+        # 输入大滤波电解电容 (x=80)
+        svg_dot(80, Y_VCC, ACCENT_RED),
+        svg_ecap_v(80, Y_VCC, Y_GND),
+        svg_dot(80, Y_GND),
+        '<text x="52" y="340" text-anchor="middle" fill="#0f172a" font-size="11.5" font-weight="800">C_in</text>',
+        '<text x="52" y="355" text-anchor="middle" fill="#475569" font-size="10.5">1000µF</text>',
+        '<text x="52" y="369" text-anchor="middle" fill="#64748b" font-size="10">25V</text>',
 
-        # SG3525 模块框
-        '<rect x="195" y="195" width="235" height="285" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.8"/>',
-        '<rect x="195" y="195" width="235" height="34" rx="6" fill="#eff6ff" stroke="#0f172a" stroke-width="1.5"/>',
-        '<text x="312" y="217" text-anchor="middle" fill="#1d4ed8" font-size="15.5" font-weight="800">IC1: SG3525A</text>',
+        # SG3525 模块框 (x=214..436)
+        '<rect x="214" y="204" width="222" height="278" rx="8" fill="#ffffff" stroke="#0f172a" stroke-width="2.8"/>',
+        '<rect x="214" y="204" width="222" height="32" rx="6" fill="#eff6ff" stroke="#0f172a" stroke-width="1.5"/>',
+        '<text x="325" y="226" text-anchor="middle" fill="#1d4ed8" font-size="15.5" font-weight="800">IC1: SG3525A</text>',
 
         # VCC (Pin 15, 13) -> +12V
-        svg_line(270, Y_VCC, 270, 195, ACCENT_RED, 2.4),
-        svg_dot(270, Y_VCC, ACCENT_RED),
-        '<text x="270" y="187" text-anchor="middle" fill="#dc2626" font-size="11" font-weight="800">13, 15</text>',
-        '<text x="270" y="246" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">Vc / Vin</text>',
+        svg_line(286, Y_VCC, 286, 204, ACCENT_RED, 2.4),
+        svg_dot(286, Y_VCC, ACCENT_RED),
+        '<text x="296" y="194" fill="#dc2626" font-size="11" font-weight="800">13, 15</text>',
+        '<text x="286" y="253" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">Vc / Vin</text>',
 
         # GND (Pin 12, 10) -> GND
-        svg_line(270, 480, 270, Y_GND),
-        svg_dot(270, Y_GND),
-        '<text x="270" y="497" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">12, 10</text>',
-        '<text x="270" y="470" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">GND / SD</text>',
+        svg_line(286, 482, 286, Y_GND),
+        svg_dot(286, Y_GND),
+        '<text x="296" y="500" fill="#0f172a" font-size="11" font-weight="800">12, 10</text>',
+        '<text x="286" y="472" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">GND / SD</text>',
 
         # 软启动电容 Pin 8 (SS)
-        svg_cap_v(355, 480, Y_GND),
-        svg_dot(355, Y_GND),
-        '<text x="355" y="497" text-anchor="middle" fill="#0f172a" font-size="11" font-weight="800">8</text>',
-        '<text x="355" y="470" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">SS</text>',
-        '<text x="392" y="512" fill="#475569" font-size="11">C_ss 4.7µF</text>',
+        svg_cap_v(366, 482, Y_GND),
+        svg_dot(366, Y_GND),
+        '<text x="376" y="500" fill="#0f172a" font-size="11" font-weight="800">8</text>',
+        '<text x="366" y="472" text-anchor="middle" fill="#475569" font-size="11" font-weight="700">SS</text>',
+        '<text x="390" y="518" fill="#475569" font-size="11">C_ss 4.7µF</text>',
 
-        # 定时元件：Pin 6 (RT) -> R_t 10k + RP1 10k -> GND; Pin 5 (CT) -> 2.2nF -> GND; Pin 7 (RD) -> 100Ω -> Pin 5
-        # Pin 6 y=280
-        svg_line(145, 280, 195, 280),
-        '<text x="188" y="274" text-anchor="end" fill="#0f172a" font-size="11" font-weight="800">6</text>',
-        '<text x="203" y="284" fill="#475569" font-size="11" font-weight="700">RT</text>',
-        svg_resistor_v(145, 280, 385, ACCENT_AMBER),
-        svg_line(145, 385, 145, Y_GND),
-        svg_dot(145, Y_GND),
-        '<text x="130" y="325" text-anchor="end" fill="#b45309" font-size="11.5" font-weight="800">RT</text>',
-        '<text x="130" y="340" text-anchor="end" fill="#b45309" font-size="10.5">8.2k+10k</text>',
-        '<text x="130" y="354" text-anchor="end" fill="#64748b" font-size="10">(调频)</text>',
+        # 定时元件：Pin 6 (RT) x=138, Pin 5 (CT) & Pin 7 (RD) x=180
+        svg_line(138, 284, 214, 284),
+        '<text x="206" y="278" text-anchor="end" fill="#0f172a" font-size="11" font-weight="800">6</text>',
+        '<text x="222" y="288" fill="#475569" font-size="11" font-weight="700">RT</text>',
+        svg_resistor_v(138, 284, 386, ACCENT_AMBER),
+        svg_line(138, 386, 138, Y_GND),
+        svg_dot(138, Y_GND),
+        '<text x="122" y="324" text-anchor="end" fill="#b45309" font-size="11.5" font-weight="800">RT</text>',
+        '<text x="122" y="339" text-anchor="end" fill="#b45309" font-size="10.5">8.2k+10k</text>',
+        '<text x="122" y="353" text-anchor="end" fill="#64748b" font-size="10">(调频)</text>',
 
-        # Pin 5 y=360 (CT) & Pin 7 y=410 (RD)
-        svg_line(170, 360, 195, 360),
-        '<text x="188" y="354" text-anchor="end" fill="#0f172a" font-size="11" font-weight="800">5</text>',
-        '<text x="203" y="364" fill="#475569" font-size="11" font-weight="700">CT</text>',
-        svg_cap_v(170, 415, Y_GND, ACCENT_BLUE),
-        svg_line(170, 360, 170, 415),
-        svg_dot(170, Y_GND),
-        '<text x="160" y="476" text-anchor="end" fill="#2563eb" font-size="11" font-weight="800">CT 2.2nF</text>',
+        # Pin 5 (CT) y=362 & Pin 7 (RD 100Ω) y=406
+        svg_line(180, 362, 214, 362),
+        '<text x="206" y="356" text-anchor="end" fill="#0f172a" font-size="11" font-weight="800">5</text>',
+        '<text x="222" y="366" fill="#475569" font-size="11" font-weight="700">CT</text>',
+        svg_cap_v(180, 428, Y_GND, ACCENT_BLUE),
+        svg_line(180, 362, 180, 428),
+        svg_dot(180, Y_GND),
+        '<text x="160" y="486" text-anchor="end" fill="#2563eb" font-size="11" font-weight="800">CT</text>',
+        '<text x="160" y="500" text-anchor="end" fill="#2563eb" font-size="10.5">2.2nF</text>',
 
         # Pin 7 -> RD 100Ω -> Pin 5 节点
-        svg_line(170, 395, 195, 395),
-        svg_dot(170, 395),
-        '<text x="188" y="409" text-anchor="end" fill="#0f172a" font-size="11" font-weight="800">7</text>',
-        '<text x="203" y="400" fill="#475569" font-size="10.5" font-weight="700">RD(100Ω)</text>',
+        svg_line(180, 404, 214, 404),
+        svg_dot(180, 404),
+        '<text x="206" y="418" text-anchor="end" fill="#0f172a" font-size="11" font-weight="800">7</text>',
+        '<text x="222" y="408" fill="#475569" font-size="10.5" font-weight="700">RD(100Ω)</text>',
 
-        # SG3525 内部功能说明
-        '<text x="312" y="320" text-anchor="middle" fill="#64748b" font-size="11.5">f ≈ 1 / [C_T · (0.7·R_T + 3·R_D)]</text>',
-        '<text x="312" y="340" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="700">OUT A / OUT B 180° 互补</text>',
-        '<text x="312" y="360" text-anchor="middle" fill="#15803d" font-size="11">内置死区防 MOS 直通炸管</text>',
-        '<text x="312" y="428" text-anchor="middle" fill="#64748b" font-size="10.5">Pin 9(COMP) 与 Pin 1,2 接成最大占空比</text>',
+        # SG3525 内部功能说明（与 OUT B 保持清晰间距）
+        '<text x="325" y="314" text-anchor="middle" fill="#64748b" font-size="11">f ≈ 1 / [C_T·(0.7·R_T+3·R_D)]</text>',
+        '<text x="325" y="334" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="700">OUT A / OUT B 180° 互补</text>',
+        '<text x="325" y="354" text-anchor="middle" fill="#15803d" font-size="11">内置死区防 MOS 直通炸管</text>',
+        '<text x="325" y="384" text-anchor="middle" fill="#64748b" font-size="10.5">Pin 9(COMP) 与 1,2 接满占空比</text>',
 
         # OUT A (Pin 11) -> Rg1 10Ω -> Q1 Gate
-        '<text x="422" y="262" text-anchor="end" fill="#7c3aed" font-size="11.5" font-weight="800">OUT A</text>',
-        '<text x="438" y="252" fill="#7c3aed" font-size="11" font-weight="800">11</text>',
-        svg_resistor_h(430, q1["G"][0], q1["G"][1], SYM),
-        '<text x="512" y="242" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">Rg1 10Ω</text>',
+        '<text x="428" y="262" text-anchor="end" fill="#7c3aed" font-size="11.5" font-weight="800">OUT A</text>',
+        '<text x="444" y="252" fill="#7c3aed" font-size="11" font-weight="800">11</text>',
+        svg_resistor_h(436, q1["G"][0], q1["G"][1], SYM),
+        '<text x="514" y="242" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">Rg1 10Ω</text>',
         # 下拉电阻 10k
-        svg_dot(565, q1["G"][1]),
-        svg_resistor_v(565, q1["G"][1], 320),
-        svg_line(565, 320, 565, Y_GND, WIRE, 1.8, "3 3"),
-        '<text x="553" y="302" text-anchor="end" fill="#64748b" font-size="10.5">10k</text>',
+        svg_dot(564, q1["G"][1]),
+        svg_resistor_v(564, q1["G"][1], 324),
+        svg_line(564, 324, 564, Y_GND, WIRE, 1.8, "3 3"),
+        '<text x="552" y="302" text-anchor="end" fill="#64748b" font-size="10.5">10k</text>',
 
         # OUT B (Pin 14) -> Rg2 10Ω -> Q2 Gate
-        '<text x="422" y="432" text-anchor="end" fill="#7c3aed" font-size="11.5" font-weight="800">OUT B</text>',
-        '<text x="438" y="422" fill="#7c3aed" font-size="11" font-weight="800">14</text>',
-        svg_resistor_h(430, q2["G"][0], q2["G"][1], SYM),
-        '<text x="512" y="412" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">Rg2 10Ω</text>',
-        svg_dot(565, q2["G"][1]),
-        svg_resistor_v(565, q2["G"][1], 492),
-        svg_line(565, 492, 565, Y_GND),
-        svg_dot(565, Y_GND),
-        '<text x="553" y="472" text-anchor="end" fill="#64748b" font-size="10.5">10k</text>',
+        '<text x="428" y="432" text-anchor="end" fill="#7c3aed" font-size="11.5" font-weight="800">OUT B</text>',
+        '<text x="444" y="422" fill="#7c3aed" font-size="11" font-weight="800">14</text>',
+        svg_resistor_h(436, q2["G"][0], q2["G"][1], SYM),
+        '<text x="514" y="412" text-anchor="middle" fill="#0f172a" font-size="12" font-weight="800">Rg2 10Ω</text>',
+        svg_dot(564, q2["G"][1]),
+        svg_resistor_v(564, q2["G"][1], 496),
+        svg_line(564, 496, 564, Y_GND),
+        svg_dot(564, Y_GND),
+        '<text x="552" y="476" text-anchor="end" fill="#64748b" font-size="10.5">10k</text>',
 
         # MOSFET Q1 & Q2
         q1_svg,
-        '<text x="660" y="242" fill="#0f172a" font-size="13" font-weight="800">Q1</text>',
-        '<text x="660" y="258" fill="#475569" font-size="11.5">IRFZ44N</text>',
+        '<text x="656" y="242" fill="#0f172a" font-size="13" font-weight="800">Q1</text>',
+        '<text x="656" y="258" fill="#475569" font-size="11.5">IRFZ44N</text>',
 
         q2_svg,
-        '<text x="660" y="412" fill="#0f172a" font-size="13" font-weight="800">Q2</text>',
-        '<text x="660" y="428" fill="#475569" font-size="11.5">IRFZ44N</text>',
+        '<text x="656" y="412" fill="#0f172a" font-size="13" font-weight="800">Q2</text>',
+        '<text x="656" y="428" fill="#475569" font-size="11.5">IRFZ44N</text>',
 
-        # Q1/Q2 源极接地
+        # Q1/Q2 源极接地（绕过 Q2 文字，沿 x=704 接地）
         svg_line(q1["S"][0], q1["S"][1], q1["S"][0], 335),
-        svg_line(q1["S"][0], 335, 668, 335),
-        svg_line(668, 335, 668, Y_GND),
-        svg_dot(668, Y_GND),
+        svg_line(q1["S"][0], 335, 704, 335),
+        svg_line(704, 335, 704, Y_GND),
+        svg_dot(704, Y_GND),
         svg_line(q2["S"][0], q2["S"][1], q2["S"][0], Y_GND),
         svg_dot(q2["S"][0], Y_GND),
 
         # 变压器 T1 初级绕组（中心抽头接 +12V）
-        # 上绕组 5T: y=216..288，下绕组 5T: y=312..384
+        # 上绕组 5T: y=216..288，下绕组 5T: y=314..386
         svg_line(q1["D"][0], q1["D"][1], TX_P, q1["D"][1]),
         v_coil(TX_P, 216, 4, 9.0, True, ACCENT_BLUE),
-        svg_line(TX_P, 288, TX_P, 312),
-        svg_dot(TX_P, 300, ACCENT_RED, 4.8),
-        # 中心抽头走线到 +12V
-        svg_line(TX_P, 300, 735, 300, ACCENT_RED, 2.8),
-        svg_line(735, 300, 735, Y_VCC, ACCENT_RED, 2.8),
-        svg_dot(735, Y_VCC, ACCENT_RED),
-        '<text x="728" y="294" text-anchor="end" fill="#dc2626" font-size="11.5" font-weight="800">中心抽头+12V</text>',
+        svg_line(TX_P, 288, TX_P, 314),
+        svg_dot(TX_P, 301, ACCENT_RED, 4.8),
+        # 中心抽头走线到 +12V (x=742)
+        svg_line(TX_P, 301, 742, 301, ACCENT_RED, 2.8),
+        svg_line(742, 301, 742, Y_VCC, ACCENT_RED, 2.8),
+        svg_dot(742, Y_VCC, ACCENT_RED),
+        '<text x="735" y="294" text-anchor="end" fill="#dc2626" font-size="11.5" font-weight="800">中心抽头+12V</text>',
 
-        v_coil(TX_P, 312, 4, 9.0, True, ACCENT_BLUE),
+        v_coil(TX_P, 314, 4, 9.0, True, ACCENT_BLUE),
         svg_line(q2["D"][0], q2["D"][1], TX_P, q2["D"][1]),
 
-        # 铁氧体磁芯双竖线
+        # 铁氧体磁芯双竖线 + 白底标签避开分区边框
         svg_line(806, 206, 806, 405, SYM, 3.0),
         svg_line(814, 206, 814, 405, SYM, 3.0),
-        '<text x="810" y="192" text-anchor="middle" fill="#0f172a" font-size="13" font-weight="800">T1 (EE28)</text>',
-        '<text x="765" y="424" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="700">初级 5T+5T</text>',
+        '<rect x="772" y="176" width="76" height="22" rx="4" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"/>',
+        '<text x="810" y="191" text-anchor="middle" fill="#0f172a" font-size="12.5" font-weight="800">T1 (EE28)</text>',
+        '<text x="760" y="424" text-anchor="middle" fill="#2563eb" font-size="11.5" font-weight="700">初级 5T+5T</text>',
 
         # 变压器次级绕组（90T~110T）
         v_coil(TX_S, 216, 9, 9.5, False, ACCENT_RED),
@@ -963,43 +965,43 @@ def build_plan2_schematic_svg() -> str:
         svg_line(TX_S, 387, 1115, 387, ACCENT_RED, 2.6),
 
         # 50W 换能器标注
-        '<text x="1160" y="274" fill="#0891b2" font-size="14.5" font-weight="800">40kHz 50W</text>',
-        '<text x="1160" y="294" fill="#0891b2" font-size="13.5" font-weight="800">朗之万振子</text>',
-        '<text x="1160" y="314" fill="#334155" font-size="11.5">C₀ ≈ 3.5~5 nF</text>',
-        '<text x="1160" y="332" fill="#dc2626" font-size="11.5" font-weight="700">200~350 Vrms</text>',
-        '<text x="1160" y="350" fill="#15803d" font-size="11.5" font-weight="700">配铝变幅杆+刀夹</text>',
+        '<text x="1156" y="274" fill="#0891b2" font-size="14.5" font-weight="800">40kHz 50W</text>',
+        '<text x="1156" y="294" fill="#0891b2" font-size="13.5" font-weight="800">朗之万振子</text>',
+        '<text x="1156" y="314" fill="#334155" font-size="11.5">C₀ ≈ 3.5~5 nF</text>',
+        '<text x="1156" y="332" fill="#dc2626" font-size="11.5" font-weight="700">200~350 Vrms</text>',
+        '<text x="1156" y="350" fill="#15803d" font-size="11.5" font-weight="700">配铝变幅杆+刀夹</text>',
 
         # 高压警示盒（次级区内下方）
-        '<rect x="842" y="446" width="394" height="114" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="1.8"/>',
-        '<text x="860" y="470" fill="#dc2626" font-size="13.5" font-weight="800">⚡ 高频高压安全规范（务必遵守）</text>',
+        '<rect x="836" y="446" width="404" height="118" rx="8" fill="#ffffff" stroke="#ef4444" stroke-width="1.8"/>',
+        '<text x="854" y="470" fill="#dc2626" font-size="13.5" font-weight="800">⚡ 高频高压安全规范（务必遵守）</text>',
         '<g font-size="12" fill="#7f1d1d">',
-        '<text x="860" y="492">1. 次级完全浮地隔离，严禁与 12V 初级 GND 共地。</text>',
-        '<text x="860" y="512">2. 压电振子金属外壳通常连到一极，手柄必须绝缘封装！</text>',
-        '<text x="860" y="532">3. 振子严禁无刀夹/长时间满功率空烧，以防过热炸瓷片。</text>',
-        '<text x="860" y="550">4. 初级 MOSFET 漏极建议加 100V TVS 或 RC 吸收回路。</text>',
+        '<text x="854" y="492">1. 次级完全浮地隔离，严禁与 12V 初级 GND 共地。</text>',
+        '<text x="854" y="512">2. 压电振子金属外壳通常连到一极，手柄必须绝缘封装！</text>',
+        '<text x="854" y="532">3. 振子严禁无刀夹/长时间满功率空烧，以防过热炸瓷片。</text>',
+        '<text x="854" y="552">4. 初级 MOSFET 漏极建议加 100V TVS 或 RC 吸收回路。</text>',
         '</g>',
 
         # 底部三张工程说明卡
-        '<rect x="40" y="596" width="386" height="184" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-        '<text x="60" y="622" fill="#0f172a" font-size="14.5" font-weight="800">T1 高频变压器绕制参数</text>',
+        '<rect x="34" y="596" width="390" height="184" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
+        '<text x="54" y="622" fill="#0f172a" font-size="14.5" font-weight="800">T1 高频变压器绕制参数</text>',
         '<g font-size="12.5" fill="#334155">',
-        '<text x="60" y="648">• 磁芯：EE28 / EC28（PC40 铁氧体，无气隙）</text>',
-        '<text x="60" y="672">• 初级：5T + 5T（0.5mm 漆包线 × 3 股并绕）</text>',
-        '<text x="60" y="696">• 次级：90T ~ 110T（0.3mm 漆包线单股）</text>',
-        '<text x="60" y="720">• 变比：约 1 : 20（12V 推挽 → ~240 Vrms）</text>',
-        '<text x="60" y="744">• 绝缘：初/次级间包 3 层马拉胶带（防击穿）</text>',
-        '<text x="60" y="766" fill="#2563eb" font-weight="700">• 偷懒方案：直接网购成品 40kHz 50W 驱动板(¥25)</text>',
+        '<text x="54" y="648">• 磁芯：EE28 / EC28（PC40 铁氧体，无气隙）</text>',
+        '<text x="54" y="672">• 初级：5T + 5T（0.5mm 漆包线 × 3 股并绕）</text>',
+        '<text x="54" y="696">• 次级：90T ~ 110T（0.3mm 漆包线单股）</text>',
+        '<text x="54" y="720">• 变比：约 1 : 20（12V 推挽 → ~240 Vrms）</text>',
+        '<text x="54" y="744">• 绝缘：初/次级间包 3 层马拉胶带（防击穿）</text>',
+        '<text x="54" y="766" fill="#2563eb" font-weight="700">• 偷懒方案：直接网购成品 40kHz 50W 驱动板(¥25)</text>',
         '</g>',
 
-        '<rect x="446" y="596" width="396" height="184" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
-        '<text x="466" y="622" fill="#0f172a" font-size="14.5" font-weight="800">匹配电感 Lm 调谐参考</text>',
+        '<rect x="444" y="596" width="398" height="184" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
+        '<text x="464" y="622" fill="#0f172a" font-size="14.5" font-weight="800">匹配电感 Lm 调谐参考</text>',
         '<g font-size="12.5" fill="#334155">',
-        '<text x="466" y="648">• 作用：抵消 50W 振子静电容 C₀，并过滤谐波。</text>',
-        '<text x="466" y="672">• 若实测振子 C₀ = 4.0 nF（40kHz）：</text>',
-        '<text x="480" y="694" font-weight="800" fill="#15803d">L_m = 1 / [(2π×40k)² × 4nF] ≈ 3.96 mH</text>',
-        '<text x="466" y="718">• 实际工程常取偏感性（1.5 ~ 3.5 mH），让电路</text>',
-        '<text x="480" y="738">处于弱感性区，降低 MOS 管开关损耗与发热。</text>',
-        '<text x="466" y="762" fill="#b45309" font-weight="700">• 磁芯必须开 0.5~1mm 气隙，避免大电流饱和！</text>',
+        '<text x="464" y="648">• 作用：抵消 50W 振子静电容 C₀，并过滤谐波。</text>',
+        '<text x="464" y="672">• 若实测振子 C₀ = 4.0 nF（40kHz）：</text>',
+        '<text x="478" y="694" font-weight="800" fill="#15803d">L_m = 1 / [(2π×40k)² × 4nF] ≈ 3.96 mH</text>',
+        '<text x="464" y="718">• 实际工程常取偏感性（1.5 ~ 3.5 mH），让电路</text>',
+        '<text x="478" y="738">处于弱感性区，降低 MOS 管开关损耗与发热。</text>',
+        '<text x="464" y="762" fill="#b45309" font-weight="700">• 磁芯必须开 0.5~1mm 气隙，避免大电流饱和！</text>',
         '</g>',
 
         '<rect x="862" y="596" width="394" height="184" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>',
