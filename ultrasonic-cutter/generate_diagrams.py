@@ -567,8 +567,8 @@ def build_plan1_schematic_svg() -> str:
         svg_dot(132, Y_VCC, ACCENT_RED),
         svg_cap_v(132, Y_VCC, Y_GND),
         svg_dot(132, Y_GND),
-        '<text x="150" y="346" fill="#0f172a" font-size="12" font-weight="800">C4</text>',
-        '<text x="150" y="362" fill="#475569" font-size="11">0.1µF</text>',
+        '<text x="148" y="294" fill="#0f172a" font-size="12" font-weight="800">C4</text>',
+        '<text x="148" y="310" fill="#475569" font-size="11">0.1µF</text>',
 
         # R1 (1k) + R2 (10k) + RP1 (20k) + C1 (1nF) 定时支路 (x=196)
         svg_dot(196, Y_VCC, ACCENT_RED),
@@ -862,9 +862,9 @@ def build_plan2_schematic_svg() -> str:
         svg_resistor_v(138, 284, 386, ACCENT_AMBER),
         svg_line(138, 386, 138, Y_GND),
         svg_dot(138, Y_GND),
-        '<text x="122" y="324" text-anchor="end" fill="#b45309" font-size="11.5" font-weight="800">RT</text>',
-        '<text x="122" y="339" text-anchor="end" fill="#b45309" font-size="10.5">8.2k+10k</text>',
-        '<text x="122" y="353" text-anchor="end" fill="#64748b" font-size="10">(调频)</text>',
+        '<text x="152" y="318" fill="#b45309" font-size="11" font-weight="800">RT</text>',
+        '<text x="152" y="332" fill="#b45309" font-size="10">8.2k+10k</text>',
+        '<text x="152" y="345" fill="#64748b" font-size="9.5">(调频)</text>',
 
         # Pin 5 (CT) y=362 & Pin 7 (RD 100Ω) y=406
         svg_line(180, 362, 214, 362),
@@ -873,8 +873,8 @@ def build_plan2_schematic_svg() -> str:
         svg_cap_v(180, 428, Y_GND, ACCENT_BLUE),
         svg_line(180, 362, 180, 428),
         svg_dot(180, Y_GND),
-        '<text x="160" y="486" text-anchor="end" fill="#2563eb" font-size="11" font-weight="800">CT</text>',
-        '<text x="160" y="500" text-anchor="end" fill="#2563eb" font-size="10.5">2.2nF</text>',
+        '<text x="198" y="492" fill="#2563eb" font-size="11" font-weight="800">CT</text>',
+        '<text x="198" y="506" fill="#2563eb" font-size="10.5">2.2nF</text>',
 
         # Pin 7 -> RD 100Ω -> Pin 5 节点
         svg_line(180, 404, 214, 404),
